@@ -1,8 +1,8 @@
 import { createContext, useContext, useEffect, useState } from "react";
 export const AuthMainContext = createContext();
-
+export const useAuth = () => useContext(AuthMainContext);
 const AuthContext = ({ children }) => {
-   const [user, setUser] = useState(null);
+  const [user, setUser] = useState(null);
   const [token, setToken] = useState(null);
   const [loading, setLoading] = useState(true);
 
@@ -44,13 +44,18 @@ const AuthContext = ({ children }) => {
   };
 
   return (
-    <AuthMainContext.Provider value={{ 
+    <AuthMainContext.Provider
+      value={{
         user,
         token,
         loading,
         connected: !!token,
         login,
-        logout,}}>{children}</AuthMainContext.Provider>
+        logout,
+      }}
+    >
+      {children}
+    </AuthMainContext.Provider>
   );
 };
 
