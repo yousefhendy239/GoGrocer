@@ -11,7 +11,7 @@ const AddProduct = ({ onClose }) => {
         <div className="flex items-center justify-between border-b border-border p-5">
           <div>
             <h2 className="text-xl font-bold text-text-primary">
-              Add New Product
+              Add New Productt
             </h2>
             <p className="mt-1 text-sm text-text-secondary">
               Fill in the product information below.
