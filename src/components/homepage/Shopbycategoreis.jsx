@@ -1,5 +1,6 @@
 import React, { useContext } from "react";
 import { ProductsMainContext } from "../../context/ProductContext";
+import { Link } from "react-router-dom";
 
 const Shopbycategoreis = () => {
   const { products, getCategories } = useContext(ProductsMainContext);
@@ -43,9 +44,12 @@ const Shopbycategoreis = () => {
                     {category}
                   </h3>
 
-                  <span className="mt-4 inline-block text-sm font-bold text-text-primary">
+                  <Link
+                    to="/products"
+                    className="mt-4 inline-block text-sm font-bold text-text-primary"
+                  >
                     Explore →
-                  </span>
+                  </Link>
                 </div>
               </div>
             );
