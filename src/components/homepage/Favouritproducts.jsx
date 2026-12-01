@@ -3,9 +3,11 @@ import { ProductsMainContext } from "../../context/ProductContext";
 import { Link } from "react-router-dom";
 import { FaStar } from "react-icons/fa";
 import { FiPlus } from "react-icons/fi";
+import { CartMainContext } from "../../context/CartContext";
 
 const Favouritproducts = () => {
   const { getHighestRatedProducts } = useContext(ProductsMainContext);
+  const { addToCart } = useContext(CartMainContext);
   return (
     <section className="page-section px-6 py-20 md:px-12 lg:px-20">
       <div className="mb-8 flex items-end justify-between">
@@ -77,7 +79,10 @@ const Favouritproducts = () => {
                   </span>
                 </p>
 
-                <button className="flex size-8 items-center justify-center rounded-full bg-brand-primary text-white transition hover:opacity-90">
+                <button
+                  onClick={() => addToCart(product)}
+                  className=" cursor-pointer flex size-8 items-center justify-center rounded-full bg-brand-primary text-white transition hover:opacity-90"
+                >
                   <FiPlus className="size-4" />
                 </button>
               </div>

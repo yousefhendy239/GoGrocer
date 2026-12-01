@@ -8,7 +8,7 @@ export const DeleteProduct = async ({ title, id }) => {
     denyButtonText: `Cancel`,
   }).then((result) => {
     if (result.isConfirmed) {
-      //calling API
+      //calling APIi
       Swal.fire("Deleted", "", "success");
     } else if (result.isDenied)
       Swal.fire(`${title} is not deleted`, "", "info");
