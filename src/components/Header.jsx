@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { NavLink, Link } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 import ThemeToggle from "./ThemeToggle";
 import {
   IoCartSharp,
@@ -10,6 +11,7 @@ import {
 
 const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { user, connected } = useAuth();
 
   const links = [
     { name: "Home", path: "/" },
@@ -61,6 +63,9 @@ const Header = () => {
             </NavLink>
           ))}
         </nav>
+        {connected && user?.role === "admin" && (
+          <Link to="/admin">Admin Dashboard</Link>
+        )}
 
         {/* Actions */}
         <div className="flex items-center gap-3">

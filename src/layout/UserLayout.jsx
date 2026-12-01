@@ -34,7 +34,7 @@ const UserLayout = () => {
         <Route path="signup" element={<SignUp />} />
         <Route path="tracking" element={<Tracking />} />
         <Route path="visacard" element={<Visacard />} />
-        <Route path="error" element={<Error />} />
+        <Route path="*" element={<Error />} />
       </Routes>
 
       <Footer />
