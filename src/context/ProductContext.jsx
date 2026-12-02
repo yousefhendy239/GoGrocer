@@ -1,23 +1,33 @@
 import { createContext, useEffect, useState } from "react";
+
 export const ProductsMainContext = createContext();
 
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+
+const getId = (p) => String(p?.id ?? p?._id ?? "");
+
 const ProductContext = ({ children }) => {
-  const [products, setproducts] = useState([]);
-  const [productsError, setproductsError] = useState("");
-  const [productsLoading, setproductsLoading] = useState(true);
+  const [products, setProducts] = useState([]);
+  const [productsError, setProductsError] = useState("");
+  const [productsLoading, setProductsLoading] = useState(true);
 
   const getProducts = async () => {
-    setproductsLoading(true);
+    setProductsLoading(true);
+    setProductsError("");
     try {
-      const req = await fetch("https://fakestoreapi.com/products");
+      const req = await fetch(`${API_URL}/api/products`);
       const res = await req.json();
 
-      setproductsLoading(false);
+      if (!req.ok) {
+        throw new Error(res.message || "Failed to fetch products");
+      }
 
-      setproducts(res);
+      const list = Array.isArray(res) ? res : res.data || [];
+      setProducts(list);
     } catch (e) {
-      setproductsLoading(false);
-      setproductsError(e.message);
+      setProductsError(e.message || "Something went wrong");
+    } finally {
+      setProductsLoading(false);
     }
   };
 
@@ -25,26 +35,25 @@ const ProductContext = ({ children }) => {
     getProducts();
   }, []);
 
-  //---------singleProduct
-
-  const getProductById = (id) => products.find((p) => p.id === Number(id));
+  const getProductById = (id) =>
+    products.find((p) => getId(p) === String(id));
 
   const getHighestRatedProducts = [...products]
-    .sort((a, b) => b.price - a.price)
+    .sort((a, b) => Number(b.rating || 0) - Number(a.rating || 0))
     .slice(0, 4);
 
-  const getCategories = [...new Set(products.map((p) => p.category))];
+  const getCategories = [
+    "All",
+    ...new Set(products.map((p) => p.category).filter(Boolean)),
+  ];
 
-  // تجيب منتجات مشابهة (من نفس القسم الأول، وبعدين أي منتجات تانية)
   const getRelatedProducts = (id, limit = 4) => {
     const current = getProductById(id);
-    const others = products.filter((p) => p.id !== Number(id));
+    const others = products.filter((p) => getId(p) !== String(id));
     const sameCategory = others.filter((p) => p.category === current?.category);
     const rest = others.filter((p) => p.category !== current?.category);
     return [...sameCategory, ...rest].slice(0, limit);
   };
-
-  //---------
 
   return (
     <ProductsMainContext.Provider
@@ -52,6 +61,7 @@ const ProductContext = ({ children }) => {
         products,
         productsError,
         productsLoading,
+        getProducts,
         getProductById,
         getRelatedProducts,
         getHighestRatedProducts,

@@ -5,16 +5,14 @@ import ProductsHeader from "./ProductsHeader";
 import CategoryFilter from "./CategoryFilter";
 import SearchInput from "./SearchInput";
 
-// ------
 const matchesFilters = (product, category, query) => {
-  const name = (product.title ?? product.name ?? "").toLowerCase();
+  const name = (product.name ?? product.title ?? "").toLowerCase();
 
   return (
     (category === "All" || product.category === category) &&
     name.includes(query.trim().toLowerCase())
   );
 };
-//------
 
 const Products = () => {
   const {
@@ -23,27 +21,28 @@ const Products = () => {
     productsLoading,
   } = useContext(ProductsMainContext);
 
-  //-----------
   const [category, setCategory] = useState("All");
   const [query, setQuery] = useState("");
-  //-----------
 
-  //-------
-  if (productsLoading) return <p className="p-10 text-center">Loading...</p>;
-  if (productsError)
+  if (productsLoading) {
+    return <p className="p-10 text-center">Loading...</p>;
+  }
+
+  if (productsError) {
     return (
       <p className="p-10 text-center">Something went wrong: {productsError}</p>
     );
+  }
 
-  //-------
-
-  const categories = ["All", ...new Set(allProducts.map((p) => p.category))];
+  const categories = [
+    "All",
+    ...new Set(allProducts.map((p) => p.category).filter(Boolean)),
+  ];
 
   const products = allProducts.filter((p) =>
-    matchesFilters(p, category, query),
+    matchesFilters(p, category, query)
   );
 
-  // ---------------
   return (
     <div className="bg-background p-3.5">
       <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
@@ -57,6 +56,7 @@ const Products = () => {
           />
           <SearchInput value={query} onChange={setQuery} />
         </section>
+
         <div className="flex items-center justify-between py-4 text-[11px] font-medium text-text-primary">
           <span>{products.length} products</span>
           <span>Sort: Featured</span>
@@ -69,7 +69,10 @@ const Products = () => {
         ) : (
           <section className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             {products.map((product) => (
-              <ProductCard product={product} key={product.id} />
+              <ProductCard
+                product={product}
+                key={product.id ?? product._id}
+              />
             ))}
           </section>
         )}
