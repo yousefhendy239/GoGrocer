@@ -5,6 +5,7 @@ import CartContext from "./context/CartContext";
 import AuthContext from "./context/AuthContext";
 import UserLayout from "./layout/UserLayout";
 import AdminLayout from "./layout/AdminLayout";
+import ProtectedRoute from "./context/Protectedroute";
 
 const App = () => {
   return (
@@ -14,7 +15,14 @@ const App = () => {
           <ProductContext>
             <Routes>
               <Route path="/*" element={<UserLayout />} />
-              <Route path="/admin/*" element={<AdminLayout />} />
+              <Route
+                path="/admin/*"
+                element={
+                  <ProtectedRoute>
+                    <AdminLayout />
+                  </ProtectedRoute>
+                }
+              />
             </Routes>
           </ProductContext>
         </CartContext>

@@ -1,49 +1,13 @@
+import { useContext } from "react";
+import { ProductsMainContext } from "../../context/ProductContext";
 import { Link } from "react-router-dom";
+import { FaStar } from "react-icons/fa";
+import { FiPlus } from "react-icons/fi";
+import { CartMainContext } from "../../context/CartContext";
 
-const Favouritproducts = ({ onAdd }) => {
-  const favourites = [
-    {
-      id: 1,
-      name: "Creamy Avocado",
-      category: "Fruits",
-      price: 2.49,
-      unit: "each",
-      rating: 4.9,
-      badge: "Bestseller",
-      image: "../Avocado.avif",
-    },
-    {
-      id: 2,
-      name: "Garden Harvest",
-      category: "Vegetables",
-      price: 6.25,
-      unit: "bundle",
-      rating: 4.8,
-      badge: "Farm fresh",
-      image: "../Avocado.avif",
-    },
-    {
-      id: 3,
-      name: "Orchard Mix",
-      category: "Fruits",
-      price: 5.95,
-      unit: "box",
-      rating: 4.7,
-      badge: "",
-      image: "../Avocado.avif",
-    },
-    {
-      id: 4,
-      name: "Country Sourdough",
-      category: "Bakery",
-      price: 4.75,
-      unit: "loaf",
-      rating: 4.9,
-      badge: "Baked today",
-      image: "../Avocado.avif",
-    },
-  ];
-
+const Favouritproducts = () => {
+  const { getHighestRatedProducts } = useContext(ProductsMainContext);
+  const { addToCart } = useContext(CartMainContext);
   return (
     <section className="page-section px-6 py-20 md:px-12 lg:px-20">
       <div className="mb-8 flex items-end justify-between">
@@ -57,70 +21,73 @@ const Favouritproducts = ({ onAdd }) => {
           </h2>
         </div>
 
-        <a
-          href="/Products"
+        <Link
+          to="/products"
           className="hidden font-bold text-text-primary hover:text-brand-accent sm:block"
         >
           See all products →
-        </a>
+        </Link>
       </div>
-
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {favourites.map((product) => (
-          <div
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+        {getHighestRatedProducts.map((product) => (
+          <article
             key={product.id}
-            className="group rounded-[26px] border border-border bg-surface p-2 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg"
+            className="rounded-2xl border border-border bg-surface p-2 shadow-sm"
           >
-            <div className="relative aspect-[1.15] overflow-hidden rounded-[22px] bg-background">
+            <Link
+              to={`/products/${product.id}`}
+              className="relative block aspect-square overflow-hidden rounded-xl bg-white"
+            >
+              <img
+                src={product.image}
+                alt={product.title}
+                loading="lazy"
+                className="size-full object-contain p-4"
+              />
+
               {product.badge && (
-                <span className="absolute left-3 top-3 z-10 rounded-full bg-background px-3 py-1 text-xs font-bold text-text-primary">
+                <span className="absolute left-2 top-2 rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-semibold uppercase text-brand-primary shadow-sm">
                   {product.badge}
                 </span>
               )}
+            </Link>
 
-              <img
-                src={product.image}
-                alt={product.name}
-                className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-              />
-            </div>
+            <div className="space-y-1 px-2 pb-2 pt-3">
+              <div className="flex items-center justify-between text-[10px] font-semibold uppercase tracking-wide text-text-secondary">
+                <span className="truncate text-md">{product.category}</span>
 
-            <div className="px-2 pb-2 pt-4">
-              <div className="mb-2 flex items-center justify-between">
-                <span className="text-xs font-bold uppercase tracking-wider text-text-secondary">
-                  {product.category}
-                </span>
-
-                <span className="text-xs font-bold text-brand-accent">
-                  ★ {product.rating}
+                <span className="flex items-center gap-1 text-star">
+                  <FaStar className="size-2.5" />
+                  {product.rating.rate}
                 </span>
               </div>
 
-              <h3 className="text-lg font-extrabold text-text-primary">
-                {product.name}
+              <h3 className="line-clamp-1 text-md font-medium text-text-primary">
+                <Link
+                  to={`/products/${product.id}`}
+                  className="hover:underline"
+                >
+                  {product.title}
+                </Link>
               </h3>
 
-              <div className="mt-3 flex items-center justify-between">
-                <p className="font-extrabold text-text-primary">
-                  ${product.price.toFixed(2)}
-                  <span className="ml-1 text-xs font-normal text-text-secondary">
+              <div className="flex items-center justify-between pt-1">
+                <p className="text-lg font-bold text-text-primary">
+                  ${product.price.toFixed(2)}{" "}
+                  <span className="text-[10px] font-normal text-text-secondary">
                     / {product.unit}
                   </span>
                 </p>
 
                 <button
-                  type="button"
-                  onClick={() => onAdd?.(product)}
-                  aria-label={`Add ${product.name} to cart`}
-                  className="cursor-pointer"
+                  onClick={() => addToCart(product)}
+                  className=" cursor-pointer flex size-8 items-center justify-center rounded-full bg-brand-primary text-white transition hover:opacity-90"
                 >
-                  <span className="grid h-10 w-10 place-items-center rounded-full bg-brand-primary text-2xl text-white transition hover:scale-110">
-                    +
-                  </span>
+                  <FiPlus className="size-4" />
                 </button>
               </div>
             </div>
-          </div>
+          </article>
         ))}
       </div>
     </section>

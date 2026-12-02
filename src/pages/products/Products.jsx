@@ -1,92 +1,77 @@
-import React, { useEffect, useState } from "react";
-import { CATEGORIES } from "./productsData";
+import { useContext, useState } from "react";
+import { ProductsMainContext } from "../../context/ProductContext";
+import ProductCard from "./ProductCard";
 import ProductsHeader from "./ProductsHeader";
 import CategoryFilter from "./CategoryFilter";
 import SearchInput from "./SearchInput";
-import ProductCard from "./ProductCard";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const matchesFilters = (product, category, query) => {
+  const name = (product.name ?? product.title ?? "").toLowerCase();
 
-const matchesFilters = (product, category, query) =>
-  (category === "All" || product.category === category) &&
-  (product.name || "").toLowerCase().includes(query.trim().toLowerCase());
+  return (
+    (category === "All" || product.category === category) &&
+    name.includes(query.trim().toLowerCase())
+  );
+};
 
 const Products = () => {
-  const [allProducts, setAllProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const {
+    products: allProducts,
+    productsError,
+    productsLoading,
+  } = useContext(ProductsMainContext);
+
   const [category, setCategory] = useState("All");
   const [query, setQuery] = useState("");
 
-  useEffect(() => {
-    const controller = new AbortController();
+  if (productsLoading) {
+    return <p className="p-10 text-center">Loading...</p>;
+  }
 
-    const fetchProducts = async () => {
-      try {
-        setLoading(true);
-        setError("");
+  if (productsError) {
+    return (
+      <p className="p-10 text-center">Something went wrong: {productsError}</p>
+    );
+  }
 
-        const res = await fetch(`${API_URL}/api/products`, {
-          signal: controller.signal,
-        });
-        const result = await res.json();
-
-        if (!res.ok) {
-          throw new Error(result.message || "Failed to fetch products");
-        }
-
-        const list = Array.isArray(result) ? result : result.data || [];
-        setAllProducts(list);
-      } catch (err) {
-        if (err.name !== "AbortError") {
-          setError(err.message || "Something went wrong");
-        }
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchProducts();
-    return () => controller.abort();
-  }, []);
+  const categories = [
+    "All",
+    ...new Set(allProducts.map((p) => p.category).filter(Boolean)),
+  ];
 
   const products = allProducts.filter((p) =>
     matchesFilters(p, category, query)
   );
 
   return (
-    <div className="p-3.5 bg-background">
+    <div className="bg-background p-3.5">
       <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
         <ProductsHeader />
 
-        <section className="flex flex-col gap-4 border-y border-line py-4 sm:flex-row sm:items-center sm:justify-between">
+        <section className="flex flex-col gap-4 border-y border-border py-4 sm:flex-row sm:items-center sm:justify-between">
           <CategoryFilter
-            categories={CATEGORIES}
+            categories={categories}
             active={category}
             onChange={setCategory}
           />
           <SearchInput value={query} onChange={setQuery} />
         </section>
 
-        <div className="flex items-center justify-between py-4 text-[11px] font-medium">
+        <div className="flex items-center justify-between py-4 text-[11px] font-medium text-text-primary">
           <span>{products.length} products</span>
           <span>Sort: Featured</span>
         </div>
 
-        {loading && <p className="py-8 text-center">Loading products...</p>}
-        {!loading && error && (
-          <p className="py-8 text-center text-red-500">{error}</p>
-        )}
-        {!loading && !error && products.length === 0 && (
-          <p className="py-8 text-center">No products found.</p>
-        )}
-
-        {!loading && !error && products.length > 0 && (
+        {products.length === 0 ? (
+          <p className="py-16 text-center text-text-secondary">
+            No products found.
+          </p>
+        ) : (
           <section className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             {products.map((product) => (
               <ProductCard
-                key={product._id || product.id}
                 product={product}
+                key={product.id ?? product._id}
               />
             ))}
           </section>
