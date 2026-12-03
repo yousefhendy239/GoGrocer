@@ -1,83 +1,59 @@
 import React, { useState } from "react";
 import {
   FiMail,
-  FiPhone,
+  Fiphone,
   FiMapPin,
-  FiCheck,
-  FiChevronDown,
+  FiChevornDown,
+  FiHeadphones,
+  FiClock,
+  FiChevronRight,
 } from "react-icons/fi";
 
-const initialForm = {
-  firstName: "",
-  lastName: "",
-  email: "",
-  phone: "",
-  subject: "Order inquiry",
-  message: "",
-};
-
-const inputClasses =
-  "w-full rounded-xl px-4 py-2.5 text-sm bg-white dark:bg-[#222D23] border border-gray-300 dark:border-[#384939] text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-[#7F8F81] focus:outline-none focus:ring-2 focus:ring-[#F3A83B] focus:border-transparent transition";
-
-const labelClasses =
-  "block mb-1.5 text-sm font-medium text-gray-600 dark:text-[#C7D3C8]";
+const faqItems = [
+  {
+    question: "How can I track my order?",
+    answer:
+      "You can track your order from your account by visiting the My Orders section.",
+  },
+  {
+    question: "What payment methods do you accept?",
+    answer: "You can check the available payment methods during checkout.",
+  },
+  {
+    question: "How long does delivery take?",
+    answer:
+      "Delivery time depends on your location and will be displayed during checkout.",
+  },
+  {
+    question: "Can I cancel my order?",
+    answer:
+      "You can contact our support team for assistance with order cancellation.",
+  },
+];
 
 const Contactus = () => {
-  const [form, setForm] = useState(initialForm);
-  const [errors, setErrors] = useState({});
-  const [isSubmitted, setIsSubmitted] = useState(false);
-
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setForm((prev) => ({ ...prev, [name]: value }));
-    if (errors[name]) setErrors((prev) => ({ ...prev, [name]: "" }));
-    if (isSubmitted) setIsSubmitted(false);
-  };
-
-  const validate = () => {
-    const newErrors = {};
-    if (!form.firstName.trim()) newErrors.firstName = "First name is required";
-    if (!form.lastName.trim()) newErrors.lastName = "Last name is required";
-    if (!form.email.trim()) {
-      newErrors.email = "Email is required";
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
-      newErrors.email = "Enter a valid email address";
-    }
-    if (form.phone && !/^[\d\s()+-]{7,}$/.test(form.phone)) {
-      newErrors.phone = "Enter a valid phone number";
-    }
-    if (!form.message.trim()) newErrors.message = "Please write a message";
-    return newErrors;
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    const validationErrors = validate();
-    if (Object.keys(validationErrors).length > 0) {
-      setErrors(validationErrors);
-      setIsSubmitted(false);
-      return;
-    }
-    // TODO: replace with a real API call, e.g. await api.post("/contact", form)
-    setIsSubmitted(true);
-    setForm(initialForm);
-    setErrors({});
-  };
-
-  const FieldError = ({ name }) =>
-    errors[name] ? (
-      <p className="mt-1 text-xs text-red-500 dark:text-red-400">
-        {errors[name]}
-      </p>
-    ) : null;
+  const [openFAQ, setOpenFAQ] = useState(null);
 
   const contactInfo = [
-    { icon: FiMail, label: "Email", value: "support@gogrocer.com" },
-    { icon: FiPhone, label: "Phone", value: "(555) 014-2026" },
+    {
+      icon: FiMail,
+      label: "Email",
+      value: "support@gogrocer.com",
+    },
+    {
+      icon: FiPhone,
+      label: "Phone",
+      value: "+1 555 014 2026",
+    },
     {
       icon: FiMapPin,
       label: "Store Address",
       value: "24 Market Lane, Greenfield",
+    },
+    {
+      icon: FiClock,
+      label: "Working Hours",
+      value: "9:00 AM - 10:00 PM",
     },
   ];
 
@@ -103,162 +79,133 @@ const Contactus = () => {
               </div>
             </div>
 
-            {/* Form */}
-            <form onSubmit={handleSubmit} noValidate>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <div>
-                  <label htmlFor="firstName" className={labelClasses}>
-                    First name
-                  </label>
-                  <input
-                    id="firstName"
-                    name="firstName"
-                    type="text"
-                    placeholder="Jamie"
-                    value={form.firstName}
-                    onChange={handleChange}
-                    className={inputClasses}
-                  />
-                  <FieldError name="firstName" />
-                </div>
+            {/* Contact Information */}
+            <div className="mt-8">
+              <h2 className="text-xl font-bold text-gray-900 dark:text-[#F3EFE0] mb-5">
+                Contact Information
+              </h2>
 
-                <div>
-                  <label htmlFor="lastName" className={labelClasses}>
-                    Last name
-                  </label>
-                  <input
-                    id="lastName"
-                    name="lastName"
-                    type="text"
-                    placeholder="Green"
-                    value={form.lastName}
-                    onChange={handleChange}
-                    className={inputClasses}
-                  />
-                  <FieldError name="lastName" />
-                </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                {contactInfo.slice(0, 3).map(({ icon: Icon, label, value }) => (
+                  <div
+                    key={label}
+                    className="flex items-center gap-3 rounded-xl bg-gray-50 dark:bg-[#222D23] border border-gray-200 dark:border-[#384939] px-4 py-4"
+                  >
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-green-100 dark:bg-[#588157]">
+                      <Icon className="h-5 w-5 text-green-700 dark:text-white" />
+                    </div>
 
-                <div>
-                  <label htmlFor="email" className={labelClasses}>
-                    Email address
-                  </label>
-                  <input
-                    id="email"
-                    name="email"
-                    type="email"
-                    placeholder="jamie@example.com"
-                    value={form.email}
-                    onChange={handleChange}
-                    className={inputClasses}
-                  />
-                  <FieldError name="email" />
-                </div>
+                    <div className="min-w-0">
+                      <p className="text-xs text-gray-600 dark:text-[#C7D3C8]">
+                        {label}
+                      </p>
+                      <p className="text-sm font-semibold text-gray-900 dark:text-white break-words">
+                        {value}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            {/* Customer Support */}
+            <div className="mt-8 rounded-2xl bg-gray-50 dark:bg-[#1A2B1F] border border-gray-200 dark:border-[#2C3F2F] p-6">
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-5">
+                <div className="flex items-center gap-4">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-green-100 dark:bg-[#243A2A]">
+                    <FiHeadphones className="h-6 w-6 text-green-700 dark:text-[#9FD3A8]" />
+                  </div>
 
-                <div>
-                  <label htmlFor="phone" className={labelClasses}>
-                    Phone number
-                  </label>
-                  <input
-                    id="phone"
-                    name="phone"
-                    type="tel"
-                    placeholder="(555) 014-2026"
-                    value={form.phone}
-                    onChange={handleChange}
-                    className={inputClasses}
-                  />
-                  <FieldError name="phone" />
-                </div>
-
-                <div className="md:col-span-2">
-                  <label htmlFor="subject" className={labelClasses}>
-                    Subject / Topic
-                  </label>
-                  <div className="relative">
-                    <select
-                      id="subject"
-                      name="subject"
-                      value={form.subject}
-                      onChange={handleChange}
-                      className={`${inputClasses} appearance-none pr-10 cursor-pointer`}
-                    >
-                      <option>Order inquiry</option>
-                      <option>Delivery support</option>
-                      <option>General question</option>
-                    </select>
-                    <FiChevronDown className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 dark:text-[#C7D3C8]" />
+                  <div>
+                    <h2 className="text-lg font-bold text-gray-900 dark:text-[#F3EFE0]">
+                      Need Help?
+                    </h2>
+                    <p className="text-sm text-gray-600 dark:text-[#C7D3C8]">
+                      Our support team is ready to help you.
+                    </p>
                   </div>
                 </div>
 
-                <div className="md:col-span-2">
-                  <label htmlFor="message" className={labelClasses}>
-                    Message
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    rows="4"
-                    placeholder="Write your message here..."
-                    value={form.message}
-                    onChange={handleChange}
-                    className={`${inputClasses} resize-none`}
-                  />
-                  <FieldError name="message" />
-                </div>
-              </div>
-
-              {/* Bottom Row */}
-              <div className="mt-6 flex flex-col-reverse gap-4 sm:flex-row sm:items-center sm:justify-between">
-                <div className="min-h-[2.5rem] flex items-center">
-                  {isSubmitted && (
-                    <div role="status" className="flex items-center gap-3">
-                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-green-100 dark:bg-[#588157]">
-                        <FiCheck className="h-5 w-5 text-green-700 dark:text-white" />
-                      </div>
-                      <div>
-                        <p className="text-sm font-bold text-gray-900 dark:text-white">
-                          Message sent
-                        </p>
-                        <p className="text-xs text-gray-600 dark:text-[#C7D3C8]">
-                          We have received your message and will get back to you
-                          shortly.
-                        </p>
-                      </div>
-                    </div>
-                  )}
-                </div>
-
-                <button
-                  type="submit"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#F3A83B] hover:bg-[#E09628] active:scale-[0.98] px-7 py-3 text-sm font-bold text-white shadow-md transition focus:outline-none focus:ring-2 focus:ring-[#F3A83B] focus:ring-offset-2 focus:ring-offset-gray-50 dark:focus:ring-offset-[#3A543B]"
+                <a
+                  href="mailto:support@gogrocer.com"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#F3A83B] hover:bg-[#E09628] px-6 py-3 text-sm font-bold text-white transition"
                 >
-                  Send message
-                  <FiCheck className="h-4 w-4" />
-                </button>
+                  Contact Support
+                  <FiChevronRight />
+                </a>
               </div>
-            </form>
-          </div>
+            </div>
+            {/* Working Hours */}
+            <div className="mt-8 rounded-2xl bg-white dark:bg-[#1A2B1F] border border-gray-200 dark:border-[#2C3F2F] p-6">
+              <div className="flex items-center gap-3 mb-5">
+                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-green-100 dark:bg-[#243A2A]">
+                  <FiClock className="h-5 w-5 text-green-700 dark:text-[#9FD3A8]" />
+                </div>
 
-          {/* Quick Contact Info Strip */}
-          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
-            {contactInfo.map(({ icon: Icon, label, value }) => (
-              <div
-                key={label}
-                className="flex items-center gap-3 rounded-xl bg-gray-50 dark:bg-[#222D23] border border-gray-200 dark:border-[#384939] px-4 py-3"
-              >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-green-100 dark:bg-[#588157]">
-                  <Icon className="h-5 w-5 text-green-700 dark:text-white" />
+                <h2 className="text-xl font-bold text-gray-900 dark:text-[#F3EFE0]">
+                  Working Hours
+                </h2>
+              </div>
+
+              <div className="space-y-4">
+                <div className="flex justify-between border-b border-gray-200 dark:border-[#384939] pb-3">
+                  <span className="text-sm text-gray-600 dark:text-[#C7D3C8]">
+                    Saturday - Thursday
+                  </span>
+                  <span className="text-sm font-semibold text-gray-900 dark:text-white">
+                    9:00 AM - 10:00 PM
+                  </span>
                 </div>
-                <div className="min-w-0">
-                  <p className="text-xs text-gray-600 dark:text-[#C7D3C8]">
-                    {label}
-                  </p>
-                  <p className="truncate text-sm font-semibold text-gray-900 dark:text-white">
-                    {value}
-                  </p>
+
+                <div className="flex justify-between">
+                  <span className="text-sm text-gray-600 dark:text-[#C7D3C8]">
+                    Friday
+                  </span>
+                  <span className="text-sm font-semibold text-gray-900 dark:text-white">
+                    Closed
+                  </span>
                 </div>
               </div>
-            ))}
+            </div>
+
+            {/* Frequently Asked Questions */}
+            <div className="mt-8 rounded-2xl bg-white dark:bg-[#1A2B1F] border border-gray-200 dark:border-[#2C3F2F] p-6">
+              <h2 className="text-xl font-bold text-gray-900 dark:text-[#F3EFE0] mb-5">
+                Frequently Asked Questions
+              </h2>
+
+              <div className="space-y-3">
+                {faqItems.map((item, index) => (
+                  <div
+                    key={index}
+                    className="rounded-xl border border-gray-200 dark:border-[#384939] overflow-hidden"
+                  >
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setOpenFAQ(openFAQ === index ? null : index)
+                      }
+                      className="w-full flex items-center justify-between gap-4 p-4 text-left"
+                    >
+                      <span className="text-sm font-semibold text-gray-900 dark:text-white">
+                        {item.question}
+                      </span>
+
+                      <FiChevronDown
+                        className={`shrink-0 transition-transform ${
+                          openFAQ === index ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+
+                    {openFAQ === index && (
+                      <p className="px-4 pb-4 text-sm text-gray-600 dark:text-[#C7D3C8]">
+                        {item.answer}
+                      </p>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
