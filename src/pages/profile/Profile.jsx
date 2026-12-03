@@ -2,11 +2,11 @@ import React, { useState } from "react";
 import { FiUser, FiCheck, FiArrowRight } from "react-icons/fi";
 
 const initialForm = {
-  firstName: "Jamie",
-  lastName: "Green",
-  email: "jamie@example.com",
-  phone: "(555) 014-2026",
-  address: "24 Market Lane, Greenfield",
+  firstName: "",
+  lastName: "",
+  email: "",
+  phone: "",
+  address: "",
 };
 
 const labelClasses =
@@ -33,6 +33,40 @@ const Profile = () => {
 
   const handleSave = (e) => {
     e.preventDefault();
+    if (!form.firstName.trim()) {
+      alert("First name is required");
+      return;
+    }
+
+    if (!form.lastName.trim()) {
+      alert("Last name is required");
+      return;
+    }
+
+    if (!form.email.trim()) {
+      alert("Email is required");
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
+      alert("Please enter a valid email address");
+      return;
+    }
+
+    if (!form.phone.trim()) {
+      alert("Phone number is required");
+      return;
+    }
+
+    if (!/^[0-9]{11}$/.test(form.phone)) {
+      alert("Please enter a valid 11-digit phone number");
+      return;
+    }
+
+    if (!form.address.trim()) {
+      alert("Address is required");
+      return;
+    }
     // TODO: replace with a real API call, e.g. await api.put("/profile", form)
     setSaved(true);
   };
@@ -88,6 +122,7 @@ const Profile = () => {
                   id="firstName"
                   name="firstName"
                   type="text"
+                  required
                   value={form.firstName}
                   onChange={handleChange}
                   className={inputClasses}
@@ -102,6 +137,7 @@ const Profile = () => {
                   id="lastName"
                   name="lastName"
                   type="text"
+                  required
                   value={form.lastName}
                   onChange={handleChange}
                   className={inputClasses}
@@ -116,6 +152,7 @@ const Profile = () => {
                   id="email"
                   name="email"
                   type="email"
+                  required
                   value={form.email}
                   onChange={handleChange}
                   className={inputClasses}
@@ -130,6 +167,7 @@ const Profile = () => {
                   id="phone"
                   name="phone"
                   type="tel"
+                  required
                   value={form.phone}
                   onChange={handleChange}
                   className={inputClasses}
@@ -144,6 +182,7 @@ const Profile = () => {
                   id="address"
                   name="address"
                   rows="3"
+                  required
                   value={form.address}
                   onChange={handleChange}
                   className={`${inputClasses} resize-none`}
