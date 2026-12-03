@@ -2,7 +2,7 @@ import { createContext, useEffect, useState } from "react";
 
 export const ProductsMainContext = createContext();
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:7000";
 
 const getId = (p) => String(p?.id ?? p?._id ?? "");
 
@@ -15,7 +15,7 @@ const ProductContext = ({ children }) => {
     setProductsLoading(true);
     setProductsError("");
     try {
-      const req = await fetch(`${API_URL}/api/products`);
+      const req = await fetch(`${API_URL}/api/v1/products`);
       const res = await req.json();
 
       if (!req.ok) {
