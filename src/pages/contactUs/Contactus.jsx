@@ -14,7 +14,6 @@ import {
   ShoppingBasket,
   Apple,
   Carrot,
-  HelpCircle,
 } from "lucide-react";
 
 const THEME_KEY = "gogrocer-theme";
@@ -277,7 +276,9 @@ export default function Contact() {
             <div
               className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-full border sm:h-20 sm:w-20 ${t.iconCircle}`}
             >
-              <HelpCircle className="h-8 w-8 sm:h-10 sm:w-10" />
+              <span className="text-3xl font-bold leading-none sm:text-4xl">
+                ?
+              </span>
             </div>
 
             <div className="min-w-0 flex-1">
