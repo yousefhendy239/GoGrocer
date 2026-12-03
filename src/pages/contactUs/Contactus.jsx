@@ -1,9 +1,9 @@
 import React, { useState } from "react";
 import {
   FiMail,
-  Fiphone,
+  FiPhone,
   FiMapPin,
-  FiChevornDown,
+  FiChevronDown,
   FiHeadphones,
   FiClock,
   FiChevronRight,
