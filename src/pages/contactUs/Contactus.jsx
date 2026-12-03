@@ -111,21 +111,11 @@ export default function Contact() {
     >
       {/* Decorative background */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <div
-          className={`absolute -top-32 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full blur-3xl sm:h-96 sm:w-96 ${t.glow}`}
-        />
-        <Leaf
-          className={`absolute -left-8 top-16 h-40 w-40 rotate-45 sm:h-56 sm:w-56 ${t.decor}`}
-        />
-        <Leaf
-          className={`absolute -right-8 top-10 h-40 w-40 -rotate-45 -scale-x-100 sm:h-56 sm:w-56 ${t.decor}`}
-        />
-        <Carrot
-          className={`absolute bottom-24 left-6 hidden h-24 w-24 -rotate-12 lg:block ${t.decor}`}
-        />
-        <Apple
-          className={`absolute bottom-16 right-10 hidden h-24 w-24 rotate-12 lg:block ${t.decor}`}
-        />
+        <div className={`absolute -top-32 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full blur-3xl sm:h-96 sm:w-96 ${t.glow}`} />
+        <Leaf className={`absolute -left-8 top-16 h-40 w-40 rotate-45 sm:h-56 sm:w-56 ${t.decor}`} />
+        <Leaf className={`absolute -right-8 top-10 h-40 w-40 -rotate-45 -scale-x-100 sm:h-56 sm:w-56 ${t.decor}`} />
+        <Carrot className={`absolute bottom-24 left-6 hidden h-24 w-24 -rotate-12 lg:block ${t.decor}`} />
+        <Apple className={`absolute bottom-16 right-10 hidden h-24 w-24 rotate-12 lg:block ${t.decor}`} />
       </div>
 
       <div className="relative mx-auto w-full max-w-6xl">
@@ -135,16 +125,10 @@ export default function Contact() {
             <button
               type="button"
               onClick={toggleTheme}
-              aria-label={
-                isDark ? "Switch to light mode" : "Switch to dark mode"
-              }
+              aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
               className={`inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${t.toggle} ${t.focus}`}
             >
-              {isDark ? (
-                <Sun className="h-5 w-5" />
-              ) : (
-                <Moon className="h-5 w-5" />
-              )}
+              {isDark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
             </button>
           </div>
 
@@ -156,15 +140,11 @@ export default function Contact() {
           </span>
 
           <div className="mt-5 flex w-full items-center justify-center gap-4 sm:gap-6">
-            <span
-              className={`hidden h-px max-w-[10rem] flex-1 sm:block ${t.divide}`}
-            />
+            <span className={`hidden h-px max-w-[10rem] flex-1 sm:block ${t.divide}`} />
             <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
               Contact <span className={t.accent}>Us</span>
             </h1>
-            <span
-              className={`hidden h-px max-w-[10rem] flex-1 sm:block ${t.divide}`}
-            />
+            <span className={`hidden h-px max-w-[10rem] flex-1 sm:block ${t.divide}`} />
           </div>
 
           <p className={`mt-4 max-w-xl text-base sm:text-lg ${t.muted}`}>
@@ -184,9 +164,7 @@ export default function Contact() {
                 <Mail className="h-7 w-7 sm:h-8 sm:w-8" />
               </div>
               <div>
-                <h2 className="text-xl font-semibold sm:text-2xl">
-                  Contact Information
-                </h2>
+                <h2 className="text-xl font-semibold sm:text-2xl">Contact Information</h2>
                 <p className={`mt-1 text-sm ${t.muted}`}>
                   You can reach us through the following channels:
                 </p>
@@ -198,16 +176,12 @@ export default function Contact() {
                 <div
                   key={label}
                   className={`flex flex-col items-center gap-2 px-3 py-3 text-center sm:py-1 ${
-                    i > 0
-                      ? `border-t sm:border-l sm:border-t-0 ${t.border}`
-                      : ""
+                    i > 0 ? `border-t sm:border-l sm:border-t-0 ${t.border}` : ""
                   }`}
                 >
                   <Icon className={`h-7 w-7 ${t.accent}`} />
                   <span className="text-sm font-semibold">{label}</span>
-                  <span className={`break-words text-sm ${t.muted}`}>
-                    {value}
-                  </span>
+                  <span className={`break-words text-sm ${t.muted}`}>{value}</span>
                 </div>
               ))}
             </div>
@@ -222,12 +196,8 @@ export default function Contact() {
               >
                 <ShoppingBasket className="h-14 w-14 sm:h-20 sm:w-20" />
               </div>
-              <Apple
-                className={`absolute left-2 top-4 h-8 w-8 -rotate-12 ${t.accent}`}
-              />
-              <Carrot
-                className={`absolute bottom-4 right-2 h-9 w-9 rotate-12 ${t.accent}`}
-              />
+              <Apple className={`absolute left-2 top-4 h-8 w-8 -rotate-12 ${t.accent}`} />
+              <Carrot className={`absolute bottom-4 right-2 h-9 w-9 rotate-12 ${t.accent}`} />
               <Leaf className={`absolute right-4 top-2 h-7 w-7 ${t.accent}`} />
             </div>
           </div>
@@ -246,17 +216,10 @@ export default function Contact() {
             </div>
 
             <div className="flex flex-col items-start">
-              <h2 className="text-xl font-semibold sm:text-2xl">
-                Customer Support
-              </h2>
-              <h3 className="mt-1 text-base font-medium">
-                We're here to help!
-              </h3>
-              <p
-                className={`mt-2 text-sm leading-relaxed sm:text-base ${t.muted}`}
-              >
-                Our support team is available to answer your questions and
-                assist you.
+              <h2 className="text-xl font-semibold sm:text-2xl">Customer Support</h2>
+              <h3 className="mt-1 text-base font-medium">We're here to help!</h3>
+              <p className={`mt-2 text-sm leading-relaxed sm:text-base ${t.muted}`}>
+                Our support team is available to answer your questions and assist you.
               </p>
 
               <button
@@ -276,9 +239,7 @@ export default function Contact() {
             <div
               className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-full border sm:h-20 sm:w-20 ${t.iconCircle}`}
             >
-              <span className="text-3xl font-bold leading-none sm:text-4xl">
-                ?
-              </span>
+              <span className="text-3xl font-bold leading-none sm:text-4xl">?</span>
             </div>
 
             <div className="min-w-0 flex-1">
@@ -311,15 +272,11 @@ export default function Contact() {
 
                       <div
                         className={`grid transition-all duration-300 ease-in-out ${
-                          open
-                            ? "grid-rows-[1fr] opacity-100"
-                            : "grid-rows-[0fr] opacity-0"
+                          open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
                         }`}
                       >
                         <div className="overflow-hidden">
-                          <p
-                            className={`px-4 pb-4 text-sm leading-relaxed ${t.muted}`}
-                          >
+                          <p className={`px-4 pb-4 text-sm leading-relaxed ${t.muted}`}>
                             {item.a}
                           </p>
                         </div>
