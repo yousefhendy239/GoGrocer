@@ -82,18 +82,18 @@ const Contactus = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#1D281E] text-gray-900 dark:text-white transition-colors duration-300">
+    <div className="min-h-screen bg-white dark:bg-[#0A140E] text-gray-900 dark:text-white transition-colors duration-300">
       <section className="min-h-screen py-12 px-4 flex items-center justify-center">
         <div className="max-w-3xl w-full">
           {/* Main Contact Card */}
-          <div className="rounded-2xl bg-gray-50 dark:bg-[#3A543B] border border-gray-200 dark:border-[#4A664B] shadow-sm p-6 sm:p-8">
+          <div className="rounded-2xl bg-white dark:bg-[#1A2B1F] border border-gray-200 dark:border-[#2C3F2F] shadow-md dark:shadow-lg p-6 sm:p-8 transition-colors duration-300">
             {/* Card Header */}
             <div className="flex items-start gap-4 mb-8">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-green-100 dark:bg-[#588157]">
-                <FiMail className="h-6 w-6 text-green-700 dark:text-white" />
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-green-100 dark:bg-[#243A2A]">
+                <FiMail className="h-6 w-6 text-green-700 dark:text-[#9FD3A8]" />
               </div>
               <div>
-                <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">
+                <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-[#F3EFE0]">
                   Contact us
                 </h1>
                 <p className="mt-1 text-sm text-gray-600 dark:text-[#C7D3C8]">
