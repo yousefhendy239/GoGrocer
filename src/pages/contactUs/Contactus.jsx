@@ -58,11 +58,11 @@ const Contactus = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#0A140E] text-gray-900 dark:text-white transition-colors duration-300">
+    <div className="min-h-screen bg-background text-gray-900 dark:text-white transition-colors duration-300">
       <section className="min-h-screen py-12 px-4 flex items-center justify-center">
         <div className="max-w-3xl w-full">
           {/* Main Contact Card */}
-          <div className="rounded-2xl bg-white dark:bg-[#1A2B1F] border border-gray-200 dark:border-[#2C3F2F] shadow-md dark:shadow-lg p-6 sm:p-8 transition-colors duration-300">
+          <div className="rounded-2xl bg-surface border border-gray-200 dark:border-[#2C3F2F] shadow-md dark:shadow-lg p-6 sm:p-8 transition-colors duration-300">
             {/* Card Header */}
             <div className="flex items-start gap-4 mb-8">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-green-100 dark:bg-[#243A2A]">
@@ -89,7 +89,7 @@ const Contactus = () => {
                 {contactInfo.slice(0, 3).map(({ icon: Icon, label, value }) => (
                   <div
                     key={label}
-                    className="flex items-center gap-3 rounded-xl bg-gray-50 dark:bg-[#222D23] border border-gray-200 dark:border-[#384939] px-4 py-4"
+                    className="flex items-center gap-3 rounded-xl bg-surface-muted border border-gray-200 dark:border-[#384939] px-4 py-4"
                   >
                     <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-green-100 dark:bg-[#588157]">
                       <Icon className="h-5 w-5 text-green-700 dark:text-white" />
@@ -135,7 +135,7 @@ const Contactus = () => {
               </div>
             </div>
             {/* Working Hours */}
-            <div className="mt-8 rounded-2xl bg-white dark:bg-[#1A2B1F] border border-gray-200 dark:border-[#2C3F2F] p-6">
+            <div className="mt-8 rounded-2xl bg-surface border border-gray-200 dark:border-[#2C3F2F] p-6">
               <div className="flex items-center gap-3 mb-5">
                 <div className="flex h-11 w-11 items-center justify-center rounded-full bg-green-100 dark:bg-[#243A2A]">
                   <FiClock className="h-5 w-5 text-green-700 dark:text-[#9FD3A8]" />
@@ -168,7 +168,7 @@ const Contactus = () => {
             </div>
 
             {/* Frequently Asked Questions */}
-            <div className="mt-8 rounded-2xl bg-white dark:bg-[#1A2B1F] border border-gray-200 dark:border-[#2C3F2F] p-6">
+            <div className="mt-8 rounded-2xl bg-surface border border-gray-200 dark:border-[#2C3F2F] p-6">
               <h2 className="text-xl font-bold text-gray-900 dark:text-[#F3EFE0] mb-5">
                 Frequently Asked Questions
               </h2>
