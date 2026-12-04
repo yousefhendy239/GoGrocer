@@ -99,7 +99,7 @@ const Contactus = () => {
                       <p className="text-xs text-gray-600 dark:text-[#C7D3C8]">
                         {label}
                       </p>
-                      <p className="text-sm font-semibold text-gray-900 dark:text-white break-words">
+                      <p className="text-sm font-semibold text-text-primary break-words">
                         {value}
                       </p>
                     </div>
@@ -151,7 +151,7 @@ const Contactus = () => {
                   <span className="text-sm text-gray-600 dark:text-[#C7D3C8]">
                     Saturday - Thursday
                   </span>
-                  <span className="text-sm font-semibold text-gray-900 dark:text-white">
+                  <span className="text-sm font-semibold text-text-primary">
                     9:00 AM - 10:00 PM
                   </span>
                 </div>
@@ -160,7 +160,7 @@ const Contactus = () => {
                   <span className="text-sm text-gray-600 dark:text-[#C7D3C8]">
                     Friday
                   </span>
-                  <span className="text-sm font-semibold text-gray-900 dark:text-white">
+                  <span className="text-sm font-semibold text-text-primary">
                     Closed
                   </span>
                 </div>
@@ -186,7 +186,7 @@ const Contactus = () => {
                       }
                       className="w-full flex items-center justify-between gap-4 p-4 text-left"
                     >
-                      <span className="text-sm font-semibold text-gray-900 dark:text-white">
+                      <span className="text-sm font-semibold text-text-primary">
                         {item.question}
                       </span>
 
