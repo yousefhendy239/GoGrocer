@@ -5,7 +5,6 @@ import {
   FiEdit2,
   FiTrash2,
   FiPackage,
-  FiMoreVertical,
   FiFilter,
 } from "react-icons/fi";
 import AddProduct from "./productsFunctions/AddProduct";
