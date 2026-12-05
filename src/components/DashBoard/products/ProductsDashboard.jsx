@@ -10,10 +10,19 @@ import {
 import AddProduct from "./productsFunctions/AddProduct";
 import { ProductsMainContext } from "../../../context/ProductContext";
 import { DeleteProduct } from "./productsFunctions/DeleteProduct";
+import EditProducts from "./productsFunctions/EditProducts";
 
 const ProductsDashboard = () => {
   const { products } = useContext(ProductsMainContext);
   const [showAddForm, setShowAddForm] = useState(false);
+  const [selectedProduct, setSelectedProduct] = useState(null);
+  const [search, setSearch] = useState("");
+
+  const filteredProducts = products.filter((product) =>
+    (product.name || product.title || "")
+      .toLowerCase()
+      .includes(search.toLowerCase()),
+  );
 
   return (
     <main className="min-h-screen bg-background p-4 sm:p-6 lg:p-8">
@@ -81,7 +90,8 @@ const ProductsDashboard = () => {
             <div className="flex items-center gap-2 rounded-xl border border-border bg-background px-3 py-2.5">
               <FiSearch className="text-text-secondary" size={18} />
               <input
-                onChange={() => getProductById()}
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
                 type="text"
                 placeholder="Search products..."
                 className="w-full bg-transparent text-sm text-text-primary outline-none placeholder:text-text-secondary sm:w-48"
@@ -169,6 +179,7 @@ const ProductsDashboard = () => {
                     <div className="flex items-center justify-center gap-2">
                       <button
                         title="Edit Product"
+                        onClick={() => setSelectedProduct(product)}
                         className="rounded-lg p-2 text-blue-600 transition hover:bg-blue-50 dark:hover:bg-blue-900/20"
                       >
                         <FiEdit2 size={17} />
@@ -190,6 +201,12 @@ const ProductsDashboard = () => {
         </div>
       </section>
       {showAddForm && <AddProduct onClose={() => setShowAddForm(false)} />}
+      {selectedProduct && (
+        <EditProducts
+          product={selectedProduct}
+          onClose={() => setSelectedProduct(null)}
+        />
+      )}
     </main>
   );
 };
