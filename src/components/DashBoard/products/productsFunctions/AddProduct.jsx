@@ -1,110 +1,179 @@
+import { useState } from "react";
 import { FiX } from "react-icons/fi";
+
 const AddProduct = ({ onClose }) => {
+  const [formData, setFormData] = useState({
+    name: "",
+    category: "",
+    price: "",
+    unit: "",
+    image: null,
+    description: "",
+  });
+
+  const [errors, setErrors] = useState({});
+
+  const handleChange = (e) => {
+    const { name, value, files } = e.target;
+
+    setFormData((prev) => ({
+      ...prev,
+      [name]: files ? files[0] : value,
+    }));
+
+    setErrors((prev) => ({
+      ...prev,
+      [name]: "",
+    }));
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
+
+    const newErrors = {};
+
+    Object.entries(formData).forEach(([key, value]) => {
+      if (!value || (typeof value === "string" && !value.trim())) {
+        newErrors[key] = "This field is required";
+      }
+    });
+
+    setErrors(newErrors);
+
+    if (Object.keys(newErrors).length > 0) return;
+
+    console.log("Product Data:", formData);
   };
+
+  const inputClass =
+    "w-full rounded-xl border border-border bg-background px-4 py-3 text-sm text-text-primary outline-none focus:border-brand-primary";
+
+  const errorClass = "mt-1 text-xs text-red-500";
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
       <div className="w-full max-w-2xl rounded-2xl border border-border bg-surface shadow-xl">
-        {/* Header */}
         <div className="flex items-center justify-between border-b border-border p-5">
           <div>
             <h2 className="text-xl font-bold text-text-primary">
-              Add New Productt
+              Add New Product
             </h2>
             <p className="mt-1 text-sm text-text-secondary">
               Fill in the product information below.
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={onClose}
-            className="rounded-lg p-2 text-text-secondary transition hover:bg-surface-muted"
-          >
+          <button type="button" onClick={onClose}>
             <FiX size={22} />
           </button>
         </div>
 
-        {/* Form */}
         <form className="space-y-5 p-5" onSubmit={handleSubmit}>
           <div>
-            <label className="mb-2 block text-sm font-semibold text-text-primary">
+            <label className="mb-2 block text-sm font-semibold">
               Product Name
             </label>
             <input
+              name="name"
+              value={formData.name}
+              onChange={handleChange}
               type="text"
               placeholder="Enter product name"
-              className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm text-text-primary outline-none focus:border-brand-primary"
+              className={inputClass}
             />
+            {errors.name && <p className={errorClass}>{errors.name}</p>}
           </div>
 
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             <div>
-              <label className="mb-2 block text-sm font-semibold text-text-primary">
+              <label className="mb-2 block text-sm font-semibold">
                 Category
               </label>
-              <select className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm text-text-primary outline-none focus:border-brand-primary">
+              <select
+                name="category"
+                value={formData.category}
+                onChange={handleChange}
+                className={inputClass}
+              >
                 <option value="">Select Category</option>
                 <option value="Fruits">Fruits</option>
                 <option value="Vegetables">Vegetables</option>
                 <option value="Dairy">Dairy</option>
                 <option value="Drinks">Drinks</option>
               </select>
+              {errors.category && (
+                <p className={errorClass}>{errors.category}</p>
+              )}
             </div>
 
             <div>
-              <label className="mb-2 block text-sm font-semibold text-text-primary">
+              <label className="mb-2 block text-sm font-semibold">
                 Price (EGP)
               </label>
               <input
+                name="price"
+                value={formData.price}
+                onChange={handleChange}
                 type="number"
+                min="0"
                 placeholder="Enter price"
-                className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm text-text-primary outline-none focus:border-brand-primary"
+                className={inputClass}
               />
+              {errors.price && <p className={errorClass}>{errors.price}</p>}
             </div>
 
             <div>
-              <label className="mb-2 block text-sm font-semibold text-text-primary">
-                Stock Quantity
-              </label>
-              <input
-                type="number"
-                placeholder="Enter quantity"
-                className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm text-text-primary outline-none focus:border-brand-primary"
-              />
+              <label className="mb-2 block text-sm font-semibold">Unit</label>
+              <select
+                name="unit"
+                value={formData.unit}
+                onChange={handleChange}
+                className={inputClass}
+              >
+                <option value="">Select Unit</option>
+                <option value="each">Each</option>
+                <option value="kg">Kg</option>
+                <option value="liter">Liter</option>
+                <option value="pack">Pack</option>
+              </select>
+              {errors.unit && <p className={errorClass}>{errors.unit}</p>}
             </div>
 
             <div>
-              <label className="mb-2 block text-sm font-semibold text-text-primary">
-                Image
-              </label>
+              <label className="mb-2 block text-sm font-semibold">Image</label>
               <input
+                name="image"
+                onChange={handleChange}
                 type="file"
-                placeholder="Enter image URL"
-                className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm text-text-primary outline-none focus:border-brand-primary"
+                accept="image/*"
+                className={inputClass}
               />
+              {errors.image && <p className={errorClass}>{errors.image}</p>}
             </div>
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-semibold text-text-primary">
+            <label className="mb-2 block text-sm font-semibold">
               Description
             </label>
             <textarea
+              name="description"
+              value={formData.description}
+              onChange={handleChange}
               rows="3"
               placeholder="Write product description..."
-              className="w-full resize-none rounded-xl border border-border bg-background px-4 py-3 text-sm text-text-primary outline-none focus:border-brand-primary"
+              className={inputClass}
             />
+            {errors.description && (
+              <p className={errorClass}>{errors.description}</p>
+            )}
           </div>
 
-          {/* Actions */}
           <div className="flex justify-end gap-3 border-t border-border pt-5">
             <button
               type="button"
               onClick={onClose}
-              className="rounded-xl border border-border px-5 py-3 text-sm font-bold text-text-secondary hover:bg-surface-muted"
+              className="rounded-xl border border-border px-5 py-3 text-sm font-bold"
             >
               Cancel
             </button>

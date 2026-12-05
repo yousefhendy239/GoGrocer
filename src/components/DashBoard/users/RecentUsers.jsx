@@ -1,6 +1,9 @@
 import React from "react";
 import { FiMoreHorizontal, FiUser } from "react-icons/fi";
+import { useState } from "react";
+import GitSingleUser from "./usersfunctions/GitSingleUser";
 const RecentUsers = () => {
+  const [selectedUser, setSelectedUser] = useState(null);
   const users = [
     {
       id: 1,
@@ -102,7 +105,10 @@ const RecentUsers = () => {
                 </td>
 
                 <td className="px-5 py-4 text-right">
-                  <button className="rounded-lg px-3 py-2 text-sm font-semibold text-brand-primary transition hover:bg-section-bg">
+                  <button
+                    onClick={() => setSelectedUser(user)}
+                    className="rounded-lg px-3 py-2 text-sm font-semibold text-brand-primary transition hover:bg-section-bg"
+                  >
                     View
                   </button>
                 </td>
@@ -111,6 +117,12 @@ const RecentUsers = () => {
           </tbody>
         </table>
       </div>
+      {selectedUser && (
+        <GitSingleUser
+          user={selectedUser}
+          onClose={() => setSelectedUser(null)}
+        />
+      )}
     </section>
   );
 };
