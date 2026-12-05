@@ -128,7 +128,7 @@ const EditProducts = ({ product, onClose, onUpdate }) => {
             <div>
               <label className="mb-2 block text-sm font-semibold">Unit</label>
               <input
-                name="price"
+                name="unit"
                 type="number"
                 min="0"
                 value={formData.unit}
