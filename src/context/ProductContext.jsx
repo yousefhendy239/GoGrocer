@@ -9,7 +9,7 @@ const ProductContext = ({ children }) => {
   //---pagination
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState(10);
-  const [totalPages, setTotalPages] = useState(1);
+  const [totalPage, setTotalPage] = useState(1);
 
   //---pagination
 
@@ -20,12 +20,13 @@ const ProductContext = ({ children }) => {
       const req = await fetch(
         `https://go-grocer-back-end.vercel.app/api/v1/products?page=${page}&limit=${limit}`,
       );
+      const res = await req.json();
       if (!req.ok) throw new Error(res.message);
 
       setproductsLoading(false);
 
       setproducts(res.data.products);
-      setTotalPages(res.data.total_pages);
+      setTotalPage(res.data.total_page);
     } catch (e) {
       setproductsLoading(false);
       setproductsError(e.message);
@@ -38,7 +39,7 @@ const ProductContext = ({ children }) => {
 
   //---------singleProduct
 
-  const getProductById = (id) => products.find((p) => p.id === id);
+  const getProductById = (id) => products.find((p) => p._id === id);
   const getHighestRatedProducts = [...products]
     .sort((a, b) => b.price - a.price)
     .slice(0, 4);
@@ -47,7 +48,7 @@ const ProductContext = ({ children }) => {
   // تجيب منتجات مشابهة (من نفس القسم الأول، وبعدين أي منتجات تانية)
   const getRelatedProducts = (id, limit = 4) => {
     const current = getProductById(id);
-    const others = products.filter((p) => p.id !== id);
+    const others = products.filter((p) => p._id !== id);
     const sameCategory = others.filter((p) => p.category === current?.category);
     const rest = others.filter((p) => p.category !== current?.category);
     return [...sameCategory, ...rest].slice(0, limit);
@@ -65,7 +66,7 @@ const ProductContext = ({ children }) => {
         setPage,
         limit,
         setLimit,
-        totalPages,
+        totalPage,
         getProductById,
         getRelatedProducts,
         getCategories,
