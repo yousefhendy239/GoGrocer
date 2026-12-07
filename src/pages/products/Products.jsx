@@ -4,7 +4,7 @@ import ProductCard from "./ProductCard";
 import ProductsHeader from "./ProductsHeader";
 import CategoryFilter from "./CategoryFilter";
 import SearchInput from "./SearchInput";
-
+import Pagination from "./Pagination";
 // ------
 const matchesFilters = (product, category, query) => {
   const name = (product.title ?? product.name ?? "").toLowerCase();
@@ -21,6 +21,9 @@ const Products = () => {
     products: allProducts,
     productsError,
     productsLoading,
+    page,
+    setPage,
+    totalPages,
   } = useContext(ProductsMainContext);
 
   //-----------
@@ -73,6 +76,15 @@ const Products = () => {
             ))}
           </section>
         )}
+
+        <Pagination
+          page={page}
+          totalPages={totalPages}
+          onChange={(p) => {
+            setPage(p);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
+        />
       </main>
     </div>
   );
