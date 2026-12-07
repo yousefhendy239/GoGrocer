@@ -7,19 +7,13 @@ import { CartMainContext } from "../../context/CartContext";
 const ProductCard = ({ product }) => {
   const { addToCart } = useContext(CartMainContext);
 
-  const { id, title, category, price, image_url } = product;
-
-  const rating =
-    typeof product.rating === "object" ? product.rating.rate : product.rating;
-
-  const { unit = "each" } = product;
-
-  const badge = product.badge ?? (rating >= 4 ? "Bestseller" : null);
+  const { _id, name, category, price, image_url, badge, rating, unit } =
+    product;
 
   return (
     <article className="rounded-2xl border border-border bg-surface p-2 shadow-sm">
       <Link
-        to={`/products/${id}`}
+        to={`/products/${_id}`}
         className="relative block aspect-square overflow-hidden rounded-xl bg-white"
       >
         <img
@@ -46,8 +40,8 @@ const ProductCard = ({ product }) => {
         </div>
 
         <h3 className="line-clamp-1 text-sm font-medium text-text-primary">
-          <Link to={`/products/${id}`} className="hover:underline">
-            {title}
+          <Link to={`/products/${_id}`} className="hover:underline">
+            {name}
           </Link>
         </h3>
 
@@ -61,7 +55,7 @@ const ProductCard = ({ product }) => {
 
           <button
             onClick={() => addToCart?.(product)}
-            aria-label={`Add ${title} to cart`}
+            aria-label={`Add ${name} to cart`}
             className="flex size-8 items-center justify-center rounded-full bg-brand-primary text-white transition hover:opacity-90"
           >
             <FiPlus className="size-4" />
