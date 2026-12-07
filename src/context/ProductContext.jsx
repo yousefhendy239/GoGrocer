@@ -5,7 +5,7 @@ const ProductContext = ({ children }) => {
   const [products, setproducts] = useState([]);
   const [productsError, setproductsError] = useState("");
   const [productsLoading, setproductsLoading] = useState(true);
-  // const VITE_API_LINK = import.meta.env.VITE_API_LINK;
+  const api_link = import.meta.env.VITE_API_LINK;
 
   //---pagination
   const [page, setPage] = useState(1);
@@ -19,8 +19,12 @@ const ProductContext = ({ children }) => {
     setproductsError("");
     try {
       const req = await fetch(
-        `${import.meta.env.VITE_API_LINK}/api/v1/products?page=${page}&limit=${limit}`,
+        `${api_link}/api/v1/products?page=${page}&limit=${limit}`,
       );
+
+      console.log("URL:", req.url);
+      console.log("STATUS:", req.status);
+      console.log("TYPE:", req.headers.get("content-type"));
       const res = await req.json();
       if (!req.ok) throw new Error(res.message);
 
