@@ -39,7 +39,7 @@ const ProductContext = ({ children }) => {
 
   //---------singleProduct
 
-  const getProductById = (id) => products.find((p) => p._id === id);
+  const getProductById = (id) => products.find((p) => p._id === _id);
   const getHighestRatedProducts = [...products]
     .sort((a, b) => b.price - a.price)
     .slice(0, 4);
@@ -48,7 +48,7 @@ const ProductContext = ({ children }) => {
   // تجيب منتجات مشابهة (من نفس القسم الأول، وبعدين أي منتجات تانية)
   const getRelatedProducts = (id, limit = 4) => {
     const current = getProductById(id);
-    const others = products.filter((p) => p._id !== id);
+    const others = products.filter((p) => p._id !== _id);
     const sameCategory = others.filter((p) => p.category === current?.category);
     const rest = others.filter((p) => p.category !== current?.category);
     return [...sameCategory, ...rest].slice(0, limit);
