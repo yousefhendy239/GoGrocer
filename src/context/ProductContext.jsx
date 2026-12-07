@@ -17,8 +17,9 @@ const ProductContext = ({ children }) => {
     setproductsLoading(true);
     setproductsError("");
     try {
+      const API_LINK = import.meta.env.API_LINK;
       const req = await fetch(
-        `https://go-grocer-back-end.vercel.app/api/v1/products?page=${page}&limit=${limit}`,
+        `${API_LINK}/api/v1/products?page=${page}&limit=${limit}`,
       );
       const res = await req.json();
       if (!req.ok) throw new Error(res.message);
