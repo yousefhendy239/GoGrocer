@@ -18,7 +18,7 @@ const ProductCard = ({ product }) => {
       >
         <img
           src={image_url}
-          alt={title}
+          alt={name}
           loading="lazy"
           className="size-full object-contain p-4"
         />
