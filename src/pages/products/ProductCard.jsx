@@ -7,7 +7,7 @@ import { CartMainContext } from "../../context/CartContext";
 const ProductCard = ({ product }) => {
   const { addToCart } = useContext(CartMainContext);
 
-  const { id, title, category, price, image } = product;
+  const { id, title, category, price, image_url } = product;
 
   const rating =
     typeof product.rating === "object" ? product.rating.rate : product.rating;
@@ -23,7 +23,7 @@ const ProductCard = ({ product }) => {
         className="relative block aspect-square overflow-hidden rounded-xl bg-white"
       >
         <img
-          src={image}
+          src={image_url}
           alt={title}
           loading="lazy"
           className="size-full object-contain p-4"

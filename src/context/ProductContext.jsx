@@ -6,15 +6,26 @@ const ProductContext = ({ children }) => {
   const [productsError, setproductsError] = useState("");
   const [productsLoading, setproductsLoading] = useState(true);
 
+  //---pagination
+  const [page, setPage] = useState(1);
+  const [limit, setLimit] = useState(10);
+  const [totalPages, setTotalPages] = useState(1);
+
+  //---pagination
+
   const getProducts = async () => {
     setproductsLoading(true);
+    setproductsError("");
     try {
-      const req = await fetch("https://fakestoreapi.com/products");
-      const res = await req.json();
+      const req = await fetch(
+        `https://go-grocer-back-end.vercel.app/api/v1/products?page=${page}&limit=${limit}`,
+      );
+      if (!req.ok) throw new Error(res.message);
 
       setproductsLoading(false);
 
-      setproducts(res);
+      setproducts(res.data.products);
+      setTotalPages(res.data.total_pages);
     } catch (e) {
       setproductsLoading(false);
       setproductsError(e.message);
@@ -23,11 +34,11 @@ const ProductContext = ({ children }) => {
 
   useEffect(() => {
     getProducts();
-  }, []);
+  }, [page, limit]);
 
   //---------singleProduct
 
-  const getProductById = (id) => products.find((p) => p.id === Number(id));
+  const getProductById = (id) => products.find((p) => p.id === id);
   const getHighestRatedProducts = [...products]
     .sort((a, b) => b.price - a.price)
     .slice(0, 4);
@@ -36,7 +47,7 @@ const ProductContext = ({ children }) => {
   // تجيب منتجات مشابهة (من نفس القسم الأول، وبعدين أي منتجات تانية)
   const getRelatedProducts = (id, limit = 4) => {
     const current = getProductById(id);
-    const others = products.filter((p) => p.id !== Number(id));
+    const others = products.filter((p) => p.id !== id);
     const sameCategory = others.filter((p) => p.category === current?.category);
     const rest = others.filter((p) => p.category !== current?.category);
     return [...sameCategory, ...rest].slice(0, limit);
@@ -50,6 +61,11 @@ const ProductContext = ({ children }) => {
         products,
         productsError,
         productsLoading,
+        page,
+        setPage,
+        limit,
+        setLimit,
+        totalPages,
         getProductById,
         getRelatedProducts,
         getCategories,
