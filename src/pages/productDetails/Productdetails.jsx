@@ -41,7 +41,7 @@ const Productdetails = () => {
         setError("");
         setProduct(null);
 
-        const response = await fetch(`${api_link}/api/v1/products/${id}`, {
+        const response = await fetch(`${api_link}api/v1/products/${id}`, {
           signal: controller.signal,
         });
 
