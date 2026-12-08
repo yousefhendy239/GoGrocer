@@ -19,7 +19,7 @@ const ProductContext = ({ children }) => {
     setproductsError("");
     try {
       const req = await fetch(
-        `${api_link}/api/v1/products?page=${page}&limit=${limit}`,
+        `${api_link}api/v1/products?page=${page}&limit=${limit}`,
       );
 
       console.log("URL:", req.url);
