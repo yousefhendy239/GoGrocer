@@ -45,7 +45,7 @@ const ProductContext = ({ children }) => {
   //---------singleProduct
 
   const getProductById = (id) => products.find((p) => p._id === _id);
-  const getHighestRatedProducts = [...products]
+  const getHighestPriceProducts = [...products]
     .sort((a, b) => b.price - a.price)
     .slice(0, 4);
 
@@ -65,6 +65,7 @@ const ProductContext = ({ children }) => {
     <ProductsMainContext.Provider
       value={{
         products,
+        getProducts,
         productsError,
         productsLoading,
         page,
@@ -75,7 +76,7 @@ const ProductContext = ({ children }) => {
         getProductById,
         getRelatedProducts,
         getCategories,
-        getHighestRatedProducts,
+        getHighestPriceProducts,
       }}
     >
       {children}

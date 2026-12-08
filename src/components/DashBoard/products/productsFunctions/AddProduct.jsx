@@ -1,7 +1,12 @@
-import { useState } from "react";
+import { useState, useContext } from "react";
+import { ProductsMainContext } from "../../../../context/ProductContext";
 import { FiX } from "react-icons/fi";
 
 const AddProduct = ({ onClose }) => {
+  const { getProducts } = useContext(ProductsMainContext);
+  const [loading, setLoading] = useState(false);
+  const [apiError, setApiError] = useState("");
+
   const [formData, setFormData] = useState({
     name: "",
     category: "",
@@ -27,7 +32,7 @@ const AddProduct = ({ onClose }) => {
     }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     const newErrors = {};
@@ -36,13 +41,52 @@ const AddProduct = ({ onClose }) => {
       if (!value || (typeof value === "string" && !value.trim())) {
         newErrors[key] = "This field is required";
       }
+      if (Number(formData.price) <= 0) {
+        newErrors.price = "Price must be greater than 0";
+      }
+
+      if (Number(formData.unit) <= 0) {
+        newErrors.unit = "Quantity must be greater than 0";
+      }
     });
 
     setErrors(newErrors);
 
     if (Object.keys(newErrors).length > 0) return;
 
-    console.log("Product Data:", formData);
+    try {
+      setLoading(true);
+      setApiError("");
+
+      const data = new FormData();
+
+      data.append("name", formData.name);
+      data.append("category", formData.category);
+      data.append("price", formData.price);
+      data.append("unit", formData.unit);
+      data.append("description", formData.description);
+      data.append("image", formData.image);
+
+      const api_link = import.meta.env.VITE_API_LINK;
+
+      const req = await fetch(`${api_link}api/v1/products/addproduct`, {
+        method: "POST",
+        body: data,
+      });
+
+      const res = await req.json();
+
+      if (!req.ok) {
+        throw new Error(res.message || "Failed to add product");
+      }
+
+      await getProducts();
+      onClose();
+    } catch (error) {
+      setApiError(error.message);
+    } finally {
+      setLoading(false);
+    }
   };
 
   const inputClass =
@@ -99,7 +143,8 @@ const AddProduct = ({ onClose }) => {
                 <option value="Fruits">Fruits</option>
                 <option value="Vegetables">Vegetables</option>
                 <option value="Dairy">Dairy</option>
-                <option value="Drinks">Drinks</option>
+                <option value="Drinks">Beverages</option>
+                <option value="Drinks">Bakery</option>
               </select>
               {errors.category && (
                 <p className={errorClass}>{errors.category}</p>
@@ -115,8 +160,8 @@ const AddProduct = ({ onClose }) => {
                 value={formData.price}
                 onChange={handleChange}
                 type="number"
-                min="0"
-                placeholder="Enter price"
+                min="1"
+                placeholder="Enter available quantity"
                 className={inputClass}
               />
               {errors.price && <p className={errorClass}>{errors.price}</p>}
@@ -124,18 +169,15 @@ const AddProduct = ({ onClose }) => {
 
             <div>
               <label className="mb-2 block text-sm font-semibold">Unit</label>
-              <select
+              <input
                 name="unit"
                 value={formData.unit}
                 onChange={handleChange}
+                type="number"
+                min="1"
+                placeholder="Enter available quantity"
                 className={inputClass}
-              >
-                <option value="">Select Unit</option>
-                <option value="each">Each</option>
-                <option value="kg">Kg</option>
-                <option value="liter">Liter</option>
-                <option value="pack">Pack</option>
-              </select>
+              />
               {errors.unit && <p className={errorClass}>{errors.unit}</p>}
             </div>
 
@@ -169,6 +211,8 @@ const AddProduct = ({ onClose }) => {
             )}
           </div>
 
+          {apiError && <p className="text-sm text-red-500">{apiError}</p>}
+
           <div className="flex justify-end gap-3 border-t border-border pt-5">
             <button
               type="button"
@@ -180,9 +224,10 @@ const AddProduct = ({ onClose }) => {
 
             <button
               type="submit"
-              className="rounded-xl bg-brand-primary px-5 py-3 text-sm font-bold text-white hover:bg-brand-secondary"
+              disabled={loading}
+              className="rounded-xl bg-brand-primary px-5 py-3 text-sm font-bold text-white hover:bg-brand-secondary disabled:opacity-50"
             >
-              Save Product
+              {loading ? "Saving..." : "Save Product"}
             </button>
           </div>
         </form>
