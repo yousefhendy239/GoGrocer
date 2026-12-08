@@ -22,9 +22,6 @@ const ProductContext = ({ children }) => {
         `${api_link}/api/v1/products?page=${page}&limit=${limit}`,
       );
 
-      console.log("URL:", req.url);
-      console.log("STATUS:", req.status);
-      console.log("TYPE:", req.headers.get("content-type"));
       const res = await req.json();
       if (!req.ok) throw new Error(res.message);
 
