@@ -12,26 +12,23 @@ import {
 
 import { ProductsMainContext } from "../../context/ProductContext";
 import ProductCard from "../products/ProductCard";
+const api_link = import.meta.env.VITE_API_LINK;
 
 const Productdetails = () => {
-  // 1. Get product ID from URL
   const { id } = useParams();
 
   const navigate = useNavigate();
   const location = useLocation();
 
-  // 2. Get products from Context
   const { products } = useContext(ProductsMainContext);
   const { addToCart } = useContext(CartMainContext);
 
-  // 3. Local states
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   const [quantity, setQuantity] = useState(1);
 
-  // 4. Fetch single product from Backend
   useEffect(() => {
     window.scrollTo(0, 0);
     setQuantity(1);
@@ -44,10 +41,9 @@ const Productdetails = () => {
         setError("");
         setProduct(null);
 
-        const response = await fetch(
-          `https://go-grocer-back-end.vercel.app/api/v1/products/${id}`,
-          { signal: controller.signal },
-        );
+        const response = await fetch(`${api_link}/api/v1/products/${id}`, {
+          signal: controller.signal,
+        });
 
         const result = await response.json();
 
@@ -79,7 +75,6 @@ const Productdetails = () => {
     };
   }, [id]);
 
-  // 5. Back button
   const handleBack = () => {
     if (location.key !== "default") {
       navigate(-1);
@@ -88,12 +83,10 @@ const Productdetails = () => {
     }
   };
 
-  // 6. Loading
   if (loading) {
     return <p className="p-10 text-center">Loading product...</p>;
   }
 
-  // 7. Error
   if (error) {
     return (
       <main className="min-h-[60vh] px-5 py-16 text-center">
@@ -108,7 +101,6 @@ const Productdetails = () => {
     );
   }
 
-  // 8. Product not found
   if (!product) {
     return (
       <main className="min-h-[60vh] bg-background px-5 py-16 text-center">
@@ -123,7 +115,6 @@ const Productdetails = () => {
     );
   }
 
-  // 9. Destructure product data
   const {
     _id,
     name,
@@ -134,7 +125,6 @@ const Productdetails = () => {
     unit = "each",
   } = product;
 
-  // Rating
   const rating =
     typeof product.rating === "object"
       ? (product.rating?.rate ?? 0)
@@ -142,10 +132,8 @@ const Productdetails = () => {
 
   const reviews = product.rating?.count ?? product.reviews ?? 0;
 
-  // Badge
   const badge = product.badge ?? (rating >= 4 ? "Bestseller" : null);
 
-  // 10. Related products
   const related = products
     .filter((p) => String(p._id) !== String(_id))
     .sort((a, b) => {
@@ -161,7 +149,6 @@ const Productdetails = () => {
     })
     .slice(0, 4);
 
-  // 11. Add product to cart
   const handleAddToCart = () => {
     addToCart?.(
       {
@@ -176,7 +163,6 @@ const Productdetails = () => {
   return (
     <main className="bg-background px-5 py-8 text-text-primary">
       <div className="mx-auto max-w-310">
-        {/* Back button */}
         <button
           onClick={handleBack}
           className="mb-6 flex items-center gap-2 text-xs text-text-secondary transition hover:text-brand-primary"
@@ -184,9 +170,7 @@ const Productdetails = () => {
           <FiArrowLeft /> Back to products
         </button>
 
-        {/* Product details */}
         <section className="grid gap-10 md:grid-cols-[320px_1fr]">
-          {/* Product image */}
           <div className="relative aspect-square overflow-hidden rounded-3xl bg-white">
             <img
               src={image_url}
@@ -201,7 +185,6 @@ const Productdetails = () => {
             )}
           </div>
 
-          {/* Product information */}
           <div className="space-y-4">
             <p className="text-[10px] font-bold uppercase tracking-widest text-brand-primary">
               {category}
@@ -232,7 +215,6 @@ const Productdetails = () => {
               {description}
             </p>
 
-            {/* Quantity + Add to cart */}
             <div className="flex items-center gap-4 border-y border-border py-4">
               <div className="flex items-center gap-4 rounded-full border border-border px-3 py-2">
                 <button
@@ -262,7 +244,6 @@ const Productdetails = () => {
               </button>
             </div>
 
-            {/* Delivery information */}
             <div className="grid gap-4 text-xs sm:grid-cols-2">
               <div className="flex items-start gap-2">
                 <FiTruck className="mt-0.5 text-lg" />
@@ -287,7 +268,6 @@ const Productdetails = () => {
           </div>
         </section>
 
-        {/* Related products */}
         <section className="mt-16">
           <p className="text-[10px] font-bold uppercase tracking-widest text-text-secondary">
             You may also like
