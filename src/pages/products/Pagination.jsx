@@ -1,5 +1,5 @@
 const Pagination = ({ page, totalPages, onChange }) => {
-  if (totalPages <= 1) return null; // صفحة واحدة بس، مفيش داعي للأزرار
+  if (totalPages <= 1) return null;
 
   const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
 
