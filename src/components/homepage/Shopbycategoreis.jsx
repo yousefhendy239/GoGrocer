@@ -33,7 +33,7 @@ const Shopbycategoreis = () => {
               >
                 <div className="aspect-square overflow-hidden">
                   <img
-                    src={categoryProduct?.image}
+                    src={categoryProduct?.image_url}
                     alt={category}
                     className="h-full w-full object-contain p-6 transition-transform duration-500 group-hover:scale-110"
                   />
