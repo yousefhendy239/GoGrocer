@@ -43,8 +43,6 @@ const ProductContext = ({ children }) => {
       const req = await fetch(`${api_link}api/v1/products/`);
 
       const res = await req.json();
-      console.log("ALL PRODUCTS:", res.data.products);
-      console.log("TOTAL PRODUCTS:", res.data.products.length);
       if (!req.ok) throw new Error(res.message);
 
       setproductsLoading(false);

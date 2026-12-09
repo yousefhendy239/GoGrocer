@@ -12,11 +12,12 @@ const GitSingleUser = ({ user, onClose }) => {
   if (!user) return null;
 
   const details = [
-    { label: "Full Name", value: user.name, icon: FiUser },
+    { label: "Full Name", value: user.firstName, icon: FiUser },
     { label: "Email Address", value: user.email, icon: FiMail },
-    { label: "Registration Date", value: user.date, icon: FiCalendar },
-    { label: "Account Role", value: user.status, icon: FiShield },
-    { label: "User ID", value: user.id, icon: FiHash },
+    { label: "Phone No.", value: user.phone, icon: FiMail },
+    { label: "Registration Date", value: user.createdAt, icon: FiCalendar },
+    { label: "Account Role", value: user.role, icon: FiShield },
+    { label: "User ID", value: user._id, icon: FiHash },
   ];
 
   return (
@@ -50,7 +51,7 @@ const GitSingleUser = ({ user, onClose }) => {
           <h3 className="text-xl font-bold text-text-primary">{user.name}</h3>
 
           <span className="mt-2 rounded-full bg-green-100 px-4 py-1 text-xs font-bold text-green-700">
-            {user.status}
+            {user.role}
           </span>
         </div>
 
