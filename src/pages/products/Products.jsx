@@ -1,6 +1,7 @@
 import { useContext, useState } from "react";
 import { ProductsMainContext } from "../../context/ProductContext";
 import ProductCard from "./ProductCard";
+import ProductCardSkeleton from "./ProductCardSkeleton"; //---
 import ProductsHeader from "./ProductsHeader";
 import CategoryFilter from "./CategoryFilter";
 import SearchInput from "./SearchInput";
@@ -24,6 +25,7 @@ const Products = () => {
     page,
     setPage,
     totalPage,
+    limit,
   } = useContext(ProductsMainContext);
 
   //-----------
@@ -32,7 +34,7 @@ const Products = () => {
   //-----------
 
   //-------
-  if (productsLoading) return <p className="p-10 text-center">Loading...</p>;
+
   if (productsError)
     return (
       <p className="p-10 text-center">Something went wrong: {productsError}</p>
@@ -64,17 +66,20 @@ const Products = () => {
           <span>{products.length} products</span>
           <span>Sort: Featured</span>
         </div>
-
-        {products.length === 0 ? (
+        {productsLoading ? (
+          <section className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+            {Array.from({ length: limit }, (_, i) => (
+              <ProductCardSkeleton key={i} />
+            ))}
+          </section>
+        ) : products.length === 0 ? (
           <p className="py-16 text-center text-text-secondary">
             No products found.
           </p>
         ) : (
           <section className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             {products.map((product) => (
-
-              <ProductCard product={product} key={product._id} /> //--
-             
+              <ProductCard product={product} key={product._id} />
             ))}
           </section>
         )}
