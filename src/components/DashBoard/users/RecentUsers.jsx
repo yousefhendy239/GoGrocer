@@ -1,46 +1,29 @@
-import React from "react";
+import { useEffect, useState } from "react";
 import { FiMoreHorizontal, FiUser } from "react-icons/fi";
-import { useState } from "react";
+import GetAllUsers from "./usersfunctions/GetAllUsers";
 import GitSingleUser from "./usersfunctions/GitSingleUser";
 const RecentUsers = () => {
+  const [users, setUsers] = useState([]);
   const [selectedUser, setSelectedUser] = useState(null);
-  const users = [
-    {
-      id: 1,
-      name: "Ahmed Mohamed",
-      email: "ahmed@gmail.com",
-      date: "Nov 27, 2026",
-      status: "User",
-    },
-    {
-      id: 2,
-      name: "Sara Ali",
-      email: "sara@gmail.com",
-      date: "Nov 26, 2026",
-      status: "User",
-    },
-    {
-      id: 3,
-      name: "Omar Hassan",
-      email: "omar@gmail.com",
-      date: "Nov 25, 2026",
-      status: "Admin",
-    },
-    {
-      id: 4,
-      name: "Mariam Adel",
-      email: "mariam@gmail.com",
-      date: "Nov 24, 2026",
-      status: "User",
-    },
-    {
-      id: 5,
-      name: "Youssef Mostafa",
-      email: "youssef@gmail.com",
-      date: "Nov 23, 2026",
-      status: "User",
-    },
-  ];
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    const fetchUsers = async () => {
+      try {
+        const data = await GetAllUsers();
+        setUsers(data);
+      } catch (error) {
+        setError(error.message);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchUsers();
+  }, []);
+  if (loading) return <p>Loading users...</p>;
+  if (error) return <p>{error}</p>;
   return (
     <section className="overflow-hidden rounded-2xl border border-border bg-surface shadow-sm">
       {/* Header */}
@@ -60,6 +43,7 @@ const RecentUsers = () => {
             <tr className="bg-surface-muted text-xs font-bold uppercase tracking-wide text-text-secondary">
               <th className="px-5 py-4">User</th>
               <th className="px-5 py-4">Registration Date</th>
+              <th className="px-5 py-4">Phone No.</th>
               <th className="px-5 py-4">Status</th>
               <th className="px-5 py-4 text-right">Action</th>
             </tr>
@@ -68,7 +52,7 @@ const RecentUsers = () => {
           <tbody>
             {users.map((user) => (
               <tr
-                key={user.id}
+                key={user._id}
                 className="border-t border-border transition hover:bg-surface-muted/50"
               >
                 <td className="px-5 py-4">
@@ -79,7 +63,7 @@ const RecentUsers = () => {
 
                     <div>
                       <p className="text-sm font-bold text-text-primary">
-                        {user.name}
+                        {user.firstName} {user.lastName}
                       </p>
                       <p className="mt-1 text-xs text-text-secondary">
                         {user.email}
@@ -89,18 +73,21 @@ const RecentUsers = () => {
                 </td>
 
                 <td className="px-5 py-4 text-sm text-text-secondary">
-                  {user.date}
+                  {new Date(user.createdAt).toLocaleDateString("en-GB")}
                 </td>
 
+                <td className="px-5 py-4 text-sm text-text-secondary">
+                  {user.phone}
+                </td>
                 <td className="px-5 py-4">
                   <span
                     className={`rounded-full px-3 py-1 text-xs font-bold ${
-                      user.status === "User"
+                      user.role === "User"
                         ? "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400"
                         : "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400"
                     }`}
                   >
-                    {user.status}
+                    {user.role}
                   </span>
                 </td>
 

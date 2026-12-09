@@ -8,7 +8,7 @@ import {
 } from "react-icons/fi";
 import { ProductsMainContext } from "../../../../context/ProductContext";
 const StatsCard = () => {
-  const { products, productsLoading } = useContext(ProductsMainContext);
+  const { allproducts, productsLoading } = useContext(ProductsMainContext);
   const stats = [
     {
       title: "Total Revenue",
@@ -32,7 +32,7 @@ const StatsCard = () => {
     },
     {
       title: "Total Products",
-      value: products.length,
+      value: allproducts.length,
       description: "Available products",
       icon: FiPackage,
       iconBg: "bg-green-100 dark:bg-green-900/30",
