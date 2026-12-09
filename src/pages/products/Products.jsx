@@ -72,7 +72,9 @@ const Products = () => {
         ) : (
           <section className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             {products.map((product) => (
+
               <ProductCard product={product} key={product._id} /> //--
+             
             ))}
           </section>
         )}

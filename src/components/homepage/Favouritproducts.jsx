@@ -6,7 +6,7 @@ import { FiPlus } from "react-icons/fi";
 import { CartMainContext } from "../../context/CartContext";
 
 const Favouritproducts = () => {
-  const { getHighestRatedProducts } = useContext(ProductsMainContext);
+  const { getHighestPriceProducts } = useContext(ProductsMainContext);
   const { addToCart } = useContext(CartMainContext);
   return (
     <section className="page-section px-6 py-20 md:px-12 lg:px-20">
@@ -29,18 +29,18 @@ const Favouritproducts = () => {
         </Link>
       </div>
       <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
-        {getHighestRatedProducts.map((product) => (
+        {getHighestPriceProducts.map((product) => (
           <article
-            key={product.id}
-            className="rounded-2xl border border-border bg-surface p-2 shadow-sm"
+            key={product._id}
+            className="rounded-2xl border border-border bg-surface p-2 shadow-sm transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-lg"
           >
             <Link
-              to={`/products/${product.id}`}
+              to={`/products/${product._id}`}
               className="relative block aspect-square overflow-hidden rounded-xl bg-white"
             >
               <img
-                src={product.image}
-                alt={product.title}
+                src={product.image_url}
+                alt={product.name}
                 loading="lazy"
                 className="size-full object-contain p-4"
               />
@@ -64,10 +64,10 @@ const Favouritproducts = () => {
 
               <h3 className="line-clamp-1 text-md font-medium text-text-primary">
                 <Link
-                  to={`/products/${product.id}`}
+                  to={`/products/${product._id}`}
                   className="hover:underline"
                 >
-                  {product.title}
+                  {product.name}
                 </Link>
               </h3>
 

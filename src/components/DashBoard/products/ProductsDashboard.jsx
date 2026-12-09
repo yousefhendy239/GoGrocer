@@ -9,11 +9,14 @@ import {
 } from "react-icons/fi";
 import AddProduct from "./productsFunctions/AddProduct";
 import { ProductsMainContext } from "../../../context/ProductContext";
-import { DeleteProduct } from "./productsFunctions/DeleteProduct";
+import DeleteProduct from "./productsFunctions/DeleteProduct.jsx";
 import EditProducts from "./productsFunctions/EditProducts";
+import Pagination from "../../../pages/products/Pagination";
+import UpdateProducts from "./productsFunctions/UpdateProducts";
 
 const ProductsDashboard = () => {
-  const { products } = useContext(ProductsMainContext);
+  const { products, page, setPage, totalPage, getProducts, getAllProducts } =
+    useContext(ProductsMainContext);
   const [showAddForm, setShowAddForm] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [search, setSearch] = useState("");
@@ -114,7 +117,6 @@ const ProductsDashboard = () => {
                 <th className="px-5 py-4">Category</th>
                 <th className="px-5 py-4">Price</th>
                 <th className="px-5 py-4">Stock</th>
-                <th className="px-5 py-4">Status</th>
                 <th className="px-5 py-4 text-center">Actions</th>
               </tr>
             </thead>
@@ -122,23 +124,22 @@ const ProductsDashboard = () => {
             <tbody>
               {products.map((product) => (
                 <tr
-                  key={product.id}
+                  key={product._id}
                   className="border-t border-border transition hover:bg-surface-muted/50"
                 >
                   {/* Product */}
                   <td className="px-5 py-4">
                     <div className="flex items-center gap-3">
                       <img
-                        src={product.image}
-                        alt={product.title}
+                        src={product.image_url}
                         className="h-12 w-12 rounded-xl border border-border object-cover"
                       />
                       <div>
                         <p className="text-sm font-bold text-text-primary">
-                          {product.title}
+                          {product.name}
                         </p>
                         <p className="mt-1 text-xs text-text-secondary">
-                          ID: #{product.id}
+                          ID: #{product._id}
                         </p>
                       </div>
                     </div>
@@ -151,27 +152,12 @@ const ProductsDashboard = () => {
 
                   {/* Price */}
                   <td className="px-5 py-4 text-sm font-bold text-text-primary">
-                    EGP {product.price}
+                    $ {product.price}
                   </td>
 
                   {/* Stock */}
                   <td className="px-5 py-4 text-sm font-semibold text-text-primary">
-                    100 units
-                  </td>
-
-                  {/* Status */}
-                  <td className="px-5 py-4">
-                    <span
-                      className={`rounded-full px-3 py-1.5 text-xs font-bold ${
-                        product.status === "In Stock"
-                          ? "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400"
-                          : product.status === "Low Stock"
-                            ? "bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400"
-                            : "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400"
-                      }`}
-                    >
-                      instock
-                    </span>
+                    {product.unit} units
                   </td>
 
                   {/* Actions */}
@@ -186,9 +172,14 @@ const ProductsDashboard = () => {
                       </button>
 
                       <button
-                        onClick={() => DeleteProduct(products)}
+                        onClick={() =>
+                          DeleteProduct({
+                            name: product.name,
+                            _id: product._id,
+                            getProducts,
+                          })
+                        }
                         title="Delete Product"
-                        className="rounded-lg p-2 text-red-600 transition hover:bg-red-50 dark:hover:bg-red-900/20"
                       >
                         <FiTrash2 size={17} />
                       </button>
@@ -199,12 +190,29 @@ const ProductsDashboard = () => {
             </tbody>
           </table>
         </div>
+        <Pagination
+          page={page}
+          totalPages={totalPage}
+          onChange={(p) => {
+            setPage(p);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
+        />
       </section>
       {showAddForm && <AddProduct onClose={() => setShowAddForm(false)} />}
       {selectedProduct && (
         <EditProducts
           product={selectedProduct}
           onClose={() => setSelectedProduct(null)}
+          onUpdate={(formData) =>
+            UpdateProducts({
+              _id: selectedProduct._id,
+              formData,
+              getProducts,
+              getAllProducts,
+              onClose: () => setSelectedProduct(null),
+            })
+          }
         />
       )}
     </main>

@@ -12,14 +12,15 @@ const ProductContext = ({ children }) => {
   const [limit, setLimit] = useState(10);
   const [totalPage, setTotalPage] = useState(1);
 
-  //---pagination
+  // ALL PRODUCTS
+  const [allproducts, allsetproducts] = useState([]);
 
   const getProducts = async () => {
     setproductsLoading(true);
     setproductsError("");
     try {
       const req = await fetch(
-        `${api_link}/api/v1/products?page=${page}&limit=${limit}`,
+        `${api_link}api/v1/products?page=${page}&limit=${limit}`,
       );
 
       const res = await req.json();
@@ -35,18 +36,43 @@ const ProductContext = ({ children }) => {
     }
   };
 
+  const getAllProducts = async () => {
+    setproductsLoading(true);
+    setproductsError("");
+    try {
+      const req = await fetch(`${api_link}api/v1/products/`);
+
+      const res = await req.json();
+      if (!req.ok) throw new Error(res.message);
+
+      setproductsLoading(false);
+
+      allsetproducts(res.data.products);
+    } catch (e) {
+      setproductsLoading(false);
+      setproductsError(e.message);
+    }
+  };
+
   useEffect(() => {
     getProducts();
   }, [page, limit]);
 
+  useEffect(() => {
+    getAllProducts();
+  }, []);
   //---------singleProduct
+
 
   const getProductById = (id) => products.find((p) => p._id === id);
   const getHighestRatedProducts = [...products]
+
+
+
     .sort((a, b) => b.price - a.price)
     .slice(0, 4);
 
-  const getCategories = [...new Set(products.map((p) => p.category))];
+  const getCategories = [...new Set(allproducts.map((p) => p.category))];
   // تجيب منتجات مشابهة (من نفس القسم الأول، وبعدين أي منتجات تانية)
   const getRelatedProducts = (id, limit = 4) => {
     const current = getProductById(id);
@@ -62,6 +88,9 @@ const ProductContext = ({ children }) => {
     <ProductsMainContext.Provider
       value={{
         products,
+        allproducts,
+        getProducts,
+        getAllProducts,
         productsError,
         productsLoading,
         page,
@@ -72,7 +101,7 @@ const ProductContext = ({ children }) => {
         getProductById,
         getRelatedProducts,
         getCategories,
-        getHighestRatedProducts,
+        getHighestPriceProducts,
       }}
     >
       {children}
