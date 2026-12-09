@@ -153,7 +153,7 @@ const AddProduct = ({ onClose }) => {
 
             <div>
               <label className="mb-2 block text-sm font-semibold">
-                Price (EGP)
+                Price ($)
               </label>
               <input
                 name="price"

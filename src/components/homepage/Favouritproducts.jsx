@@ -32,7 +32,7 @@ const Favouritproducts = () => {
         {getHighestPriceProducts.map((product) => (
           <article
             key={product._id}
-            className="rounded-2xl border border-border bg-surface p-2 shadow-sm"
+            className="rounded-2xl border border-border bg-surface p-2 shadow-sm transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-lg"
           >
             <Link
               to={`/products/${product._id}`}

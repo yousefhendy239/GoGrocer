@@ -3,7 +3,7 @@ import { ProductsMainContext } from "../../context/ProductContext";
 import { Link } from "react-router-dom";
 
 const Shopbycategoreis = () => {
-  const { products, getCategories } = useContext(ProductsMainContext);
+  const { allproducts, getCategories } = useContext(ProductsMainContext);
 
   return (
     <section className="px-6 py-20 md:px-12 lg:px-20">
@@ -22,7 +22,7 @@ const Shopbycategoreis = () => {
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
           {getCategories.map((category) => {
-            const categoryProduct = products.find(
+            const categoryProduct = allproducts.find(
               (p) => p.category === category,
             );
 

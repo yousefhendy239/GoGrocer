@@ -112,7 +112,7 @@ const EditProducts = ({ product, onClose, onUpdate }) => {
 
             <div>
               <label className="mb-2 block text-sm font-semibold">
-                Price (EGP)
+                Price ($)
               </label>
               <input
                 name="price"

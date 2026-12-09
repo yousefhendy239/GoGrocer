@@ -9,12 +9,13 @@ import {
 } from "react-icons/fi";
 import AddProduct from "./productsFunctions/AddProduct";
 import { ProductsMainContext } from "../../../context/ProductContext";
-import { DeleteProduct } from "./productsFunctions/DeleteProduct";
+import DeleteProduct from "./productsFunctions/DeleteProduct.jsx";
 import EditProducts from "./productsFunctions/EditProducts";
 import Pagination from "../../../pages/products/Pagination";
+import UpdateProducts from "./productsFunctions/UpdateProducts";
 
 const ProductsDashboard = () => {
-  const { products, page, setPage, totalPage, getProducts } =
+  const { products, page, setPage, totalPage, getProducts, getAllProducts } =
     useContext(ProductsMainContext);
   const [showAddForm, setShowAddForm] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState(null);
@@ -151,7 +152,7 @@ const ProductsDashboard = () => {
 
                   {/* Price */}
                   <td className="px-5 py-4 text-sm font-bold text-text-primary">
-                    EGP {product.price}
+                    $ {product.price}
                   </td>
 
                   {/* Stock */}
@@ -174,7 +175,7 @@ const ProductsDashboard = () => {
                         onClick={() =>
                           DeleteProduct({
                             name: product.name,
-                            id: product._id,
+                            _id: product._id,
                             getProducts,
                           })
                         }
@@ -203,6 +204,15 @@ const ProductsDashboard = () => {
         <EditProducts
           product={selectedProduct}
           onClose={() => setSelectedProduct(null)}
+          onUpdate={(formData) =>
+            UpdateProducts({
+              _id: selectedProduct._id,
+              formData,
+              getProducts,
+              getAllProducts,
+              onClose: () => setSelectedProduct(null),
+            })
+          }
         />
       )}
     </main>
