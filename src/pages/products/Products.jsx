@@ -23,7 +23,7 @@ const Products = () => {
     productsLoading,
     page,
     setPage,
-    totalPages,
+    totalPage,
   } = useContext(ProductsMainContext);
 
   //-----------
@@ -72,14 +72,14 @@ const Products = () => {
         ) : (
           <section className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             {products.map((product) => (
-              <ProductCard product={product} key={product.id} />
+              <ProductCard product={product} key={product._id} /> //--
             ))}
           </section>
         )}
 
         <Pagination
           page={page}
-          totalPages={totalPages}
+          totalPages={totalPage}
           onChange={(p) => {
             setPage(p);
             window.scrollTo({ top: 0, behavior: "smooth" });
