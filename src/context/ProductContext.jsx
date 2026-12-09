@@ -12,7 +12,8 @@ const ProductContext = ({ children }) => {
   const [limit, setLimit] = useState(10);
   const [totalPage, setTotalPage] = useState(1);
 
-  //---pagination
+  // ALL PRODUCTS
+  const [allproducts, allsetproducts] = useState([]);
 
   const getProducts = async () => {
     setproductsLoading(true);
@@ -35,18 +36,41 @@ const ProductContext = ({ children }) => {
     }
   };
 
+  const getAllProducts = async () => {
+    setproductsLoading(true);
+    setproductsError("");
+    try {
+      const req = await fetch(`${api_link}api/v1/products/`);
+
+      const res = await req.json();
+      console.log("ALL PRODUCTS:", res.data.products);
+      console.log("TOTAL PRODUCTS:", res.data.products.length);
+      if (!req.ok) throw new Error(res.message);
+
+      setproductsLoading(false);
+
+      allsetproducts(res.data.products);
+    } catch (e) {
+      setproductsLoading(false);
+      setproductsError(e.message);
+    }
+  };
+
   useEffect(() => {
     getProducts();
   }, [page, limit]);
 
+  useEffect(() => {
+    getAllProducts();
+  }, []);
   //---------singleProduct
 
   const getProductById = (id) => products.find((p) => p._id === _id);
-  const getHighestPriceProducts = [...products]
+  const getHighestPriceProducts = [...allproducts]
     .sort((a, b) => b.price - a.price)
     .slice(0, 4);
 
-  const getCategories = [...new Set(products.map((p) => p.category))];
+  const getCategories = [...new Set(allproducts.map((p) => p.category))];
   // تجيب منتجات مشابهة (من نفس القسم الأول، وبعدين أي منتجات تانية)
   const getRelatedProducts = (id, limit = 4) => {
     const current = getProductById(id);
@@ -62,7 +86,9 @@ const ProductContext = ({ children }) => {
     <ProductsMainContext.Provider
       value={{
         products,
+        allproducts,
         getProducts,
+        getAllProducts,
         productsError,
         productsLoading,
         page,

@@ -1,6 +1,6 @@
 import Swal from "sweetalert2";
 
-export const DeleteProduct = async ({ name, _id, getProducts }) => {
+const DeleteProduct = async ({ name, _id, getProducts }) => {
   const result = await Swal.fire({
     title: `Do you want to delete ${name}?`,
     showDenyButton: true,
@@ -37,3 +37,4 @@ export const DeleteProduct = async ({ name, _id, getProducts }) => {
     Swal.fire(`${name} is not deleted`, "", "info");
   }
 };
+export default DeleteProduct;
