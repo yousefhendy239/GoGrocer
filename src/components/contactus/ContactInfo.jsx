@@ -34,7 +34,7 @@ const ContactInfo = () => {
             className="flex items-center gap-3 rounded-xl bg-surface-muted border border-gray-200 dark:border-[#384939] px-4 py-4"
           >
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-green-100 dark:bg-[#588157]">
-              <Icon className="h-5 w-5 text-green-700 dark:text-white" />
+              <Icon className="h-5 w-5 text-[#588157] dark:text-white" />
             </div>
 
             <div className="min-w-0">
