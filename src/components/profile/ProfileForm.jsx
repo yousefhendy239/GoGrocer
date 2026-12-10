@@ -6,7 +6,7 @@ const labelClasses =
 
 const inputClasses =
   "w-full rounded-xl px-4 py-2.5 text-sm font-semibold " +
-  "text-black dark:text-black " +
+  "text-gray-900 dark:text-white " +
   "bg-gray-50 dark:bg-[#0F1A12] " +
   "border border-gray-300 dark:border-[#2C3F2F] " +
   "placeholder-gray-400 dark:placeholder-[#6F8171] " +
