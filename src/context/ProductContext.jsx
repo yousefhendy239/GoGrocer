@@ -40,7 +40,7 @@ const ProductContext = ({ children }) => {
     setproductsLoading(true);
     setproductsError("");
     try {
-      const req = await fetch(`${api_link}api/v1/products/`);
+      const req = await fetch(`${api_link}api/v1/products/allproducts`);
 
       const res = await req.json();
       if (!req.ok) throw new Error(res.message);

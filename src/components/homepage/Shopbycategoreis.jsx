@@ -27,8 +27,9 @@ const Shopbycategoreis = () => {
             );
 
             return (
-              <div
+              <Link
                 key={category}
+                to={`/products?category=${encodeURIComponent(category)}`}
                 className="group cursor-pointer overflow-hidden rounded-2xl border border-border bg-surface transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
               >
                 <div className="aspect-square overflow-hidden">
@@ -44,14 +45,11 @@ const Shopbycategoreis = () => {
                     {category}
                   </h3>
 
-                  <Link
-                    to="/products"
-                    className="mt-4 inline-block text-sm font-bold text-text-primary"
-                  >
+                  <span className="mt-4 inline-block text-sm font-bold text-text-primary">
                     Explore →
-                  </Link>
+                  </span>
                 </div>
-              </div>
+              </Link>
             );
           })}
         </div>
