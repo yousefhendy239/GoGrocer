@@ -64,7 +64,7 @@ const ProductContext = ({ children }) => {
   //---------singleProduct
 
   const getProductById = (id) => products.find((p) => p._id === id);
-  const getHighestPriceProducts = [...products]
+  const getHighestPriceProducts = [...allproducts]
 
     .sort((a, b) => b.price - a.price)
     .slice(0, 4);
